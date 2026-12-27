@@ -15,58 +15,50 @@
       radial-gradient(at 18% 48%, rgba(16, 185, 129, 0.18) 0px, transparent 46%),
       radial-gradient(at 84% 58%, rgba(245, 158, 11, 0.16) 0px, transparent 45%),
       radial-gradient(at 50% 96%, rgba(14, 165, 233, 0.22) 0px, transparent 50%);
-    --glass: rgba(255, 255, 255, 0.44);
-    --glass-strong: rgba(255, 255, 255, 0.65);
-    --glass-alt: rgba(255, 255, 255, 0.34);
-    --glass-border: rgba(255, 255, 255, 0.68);
-    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.25);
-    --shadow: 0 12px 40px rgba(15, 23, 42, 0.08), var(--glass-highlight);
-    --text: #111827;
-    --muted: #4B5563;
+    --glass: rgba(255, 255, 255, 0.46);
+    --glass-strong: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.74);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 0 -1px 1px rgba(255, 255, 255, 0.28);
+    --shadow: 0 14px 40px rgba(15, 23, 42, 0.08), var(--glass-highlight);
+    --text: #0F172A;
+    --muted: #475569;
     --accent: #0071E3;
     --accent-soft: rgba(0, 113, 227, 0.13);
-    --good: #16A34A;
-    --good-soft: rgba(22, 163, 74, 0.13);
-    --warn: #D97706;
-    --warn-soft: rgba(217, 119, 6, 0.14);
-    --danger: #DC2626;
-    --danger-soft: rgba(220, 38, 38, 0.14);
+    --good: #16A34A; --good-soft: rgba(22, 163, 74, 0.13);
+    --warn: #D97706; --warn-soft: rgba(217, 119, 6, 0.14);
+    --danger: #DC2626; --danger-soft: rgba(220, 38, 38, 0.14);
     --divider: rgba(15, 23, 42, 0.10);
   }
   :root[data-theme="dark"] {
     --bg-base: #060911;
     --bg-mesh:
-      radial-gradient(at 8% 4%, rgba(10, 132, 255, 0.32) 0px, transparent 42%),
+      radial-gradient(at 8% 4%, rgba(10, 132, 255, 0.34) 0px, transparent 42%),
       radial-gradient(at 92% 8%, rgba(168, 85, 247, 0.28) 0px, transparent 44%),
       radial-gradient(at 20% 52%, rgba(16, 185, 129, 0.18) 0px, transparent 46%),
       radial-gradient(at 82% 62%, rgba(234, 179, 8, 0.14) 0px, transparent 44%),
       radial-gradient(at 50% 95%, rgba(56, 189, 248, 0.20) 0px, transparent 50%);
-    --glass: rgba(24, 28, 38, 0.44);
-    --glass-strong: rgba(34, 38, 52, 0.65);
-    --glass-alt: rgba(42, 48, 64, 0.36);
+    --glass: rgba(24, 28, 38, 0.48);
+    --glass-strong: rgba(34, 38, 52, 0.72);
     --glass-border: rgba(255, 255, 255, 0.18);
     --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.20), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
     --shadow: 0 16px 44px rgba(0, 0, 0, 0.50), var(--glass-highlight);
-    --text: #F9FAFB;
+    --text: #F8FAFC;
     --muted: #CBD5E1;
     --accent: #38BDF8;
     --accent-soft: rgba(56, 189, 248, 0.20);
-    --good: #4ADE80;
-    --good-soft: rgba(74, 222, 128, 0.16);
-    --warn: #FBBF24;
-    --warn-soft: rgba(251, 191, 36, 0.16);
-    --danger: #F87171;
-    --danger-soft: rgba(248, 113, 113, 0.18);
+    --good: #4ADE80; --good-soft: rgba(74, 222, 128, 0.16);
+    --warn: #FBBF24; --warn-soft: rgba(251, 191, 36, 0.16);
+    --danger: #F87171; --danger-soft: rgba(248, 113, 113, 0.18);
     --divider: rgba(255, 255, 255, 0.12);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0; padding: 20px 24px 68px;
+    margin: 0; padding: 22px 24px 72px;
     background-color: var(--bg-base); background-image: var(--bg-mesh);
     background-attachment: fixed; color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    line-height: 1.55; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -77,82 +69,114 @@
     -webkit-backdrop-filter: blur(32px) saturate(210%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow);
-    border-radius: 24px;
-    padding: 22px 24px;
-    margin-bottom: 18px;
+    border-radius: 26px;
+    padding: 24px;
+    margin-bottom: 20px;
   }
   .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-  .brand small { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
-  .brand h1 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
-  .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .brand small { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+  .brand h1 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -0.025em; }
+  .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .nav-pill, .theme-toggle {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;
     color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-highlight); border-radius: 999px; padding: 7px 14px; cursor: pointer;
-    white-space: nowrap; text-decoration: none;
+    box-shadow: var(--glass-highlight); border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; text-decoration: none;
   }
   .nav-pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
   .nav-pill:hover, .theme-toggle:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
-  .section-divider { display: flex; align-items: center; gap: 10px; margin: 26px 4px 10px; flex-wrap: wrap; }
+  .section-divider { display: flex; align-items: center; gap: 10px; margin: 28px 4px 12px; flex-wrap: wrap; }
   .section-divider::after { content: ""; flex: 1; height: 1px; background: var(--divider); min-width: 40px; }
   .section-chip {
-    display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+    display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800;
+    letter-spacing: .07em; text-transform: uppercase; color: var(--text);
     background: var(--glass-strong); border: 1px solid var(--glass-border);
     box-shadow: var(--glass-highlight); padding: 6px 14px; border-radius: 999px;
   }
   .nav-pills-group { display: inline-flex; gap: 6px; order: 3; }
-  .nav-pills-group .nav-pill { font-size: 10.5px; padding: 4px 10px; color: var(--muted); }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .kpi { padding: 16px 18px; border-radius: 20px; display: block; color: var(--text); transition: transform .15s ease; }
-  .kpi:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
-  .kpi .ico { font-size: 20px; }
-  .kpi .num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
-  .kpi .lbl { font-size: 12px; font-weight: 700; }
-  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .progress-wrap { height: 10px; border-radius: 999px; background: var(--divider); overflow: hidden; margin: 10px 0 14px; }
-  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #34D399); transition: width .2s ease; }
-  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .checklist label {
-    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
-    background: var(--glass-strong); border: 1px solid var(--glass-border); cursor: pointer; font-size: 13.5px;
-  }
-  .checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
-  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .nav-pills-group .nav-pill { font-size: 11px; padding: 4px 10px; color: var(--muted); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
   .badge.ok { background: var(--good-soft); color: var(--good); }
   .badge.warn { background: var(--warn-soft); color: var(--warn); }
   .badge.danger { background: var(--danger-soft); color: var(--danger); }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-  input[type="search"], select {
-    padding: 8px 12px; border-radius: 12px; border: 1px solid var(--glass-border);
-    background: var(--glass-strong); color: var(--text); font-size: 13px;
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { padding: 16px 18px; border-radius: 22px; display: block; color: var(--text); transition: transform .15s ease; }
+  .kpi:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+  .kpi .num { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+  .kpi .lbl { font-size: 12.5px; font-weight: 700; }
+  .kpi .sub { font-size: 11px; color: var(--muted); }
+  /* Big Executive Summary */
+  .exec-hero { padding: 28px 30px; border-width: 1.5px; }
+  .exec-hero h2 { margin: 0; font-size: 22px; letter-spacing: -0.015em; }
+  .progress-wrap { height: 12px; border-radius: 999px; background: var(--divider); overflow: hidden; margin: 12px 0 18px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #34D399); transition: width .2s ease; }
+  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .checklist label {
+    display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 16px;
+    background: var(--glass-strong); border: 1px solid var(--glass-border); cursor: pointer;
+    font-size: 15.5px; font-weight: 600;
   }
+  input.ios-check {
+    appearance: none; -webkit-appearance: none; width: 22px; height: 22px; min-width: 22px;
+    border-radius: 7px; border: 2px solid var(--accent); background: transparent;
+    cursor: pointer; display: grid; place-items: center; transition: all .15s ease;
+  }
+  input.ios-check:checked { background: var(--accent); border-color: var(--accent); }
+  input.ios-check:checked::after { content: "✓"; color: #fff; font-size: 14px; font-weight: 900; line-height: 1; }
+  .checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  input[type="search"], select { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--text); font-size: 13px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--divider); vertical-align: top; }
-  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); cursor: pointer; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--divider); vertical-align: middle; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: pointer; user-select: none; }
   tr:last-child td { border-bottom: none; }
-  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  .photo-card { overflow: hidden; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--glass-strong); }
-  .photo-card img { width: 100%; height: 126px; object-fit: cover; display: block; }
-  .photo-card .cap { padding: 8px 10px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-  .mail-row { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 8px; }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+  /* Mail */
+  .mail-row { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 10px; cursor: pointer; }
+  .mail-row:hover { border-color: var(--accent); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 13.5px; flex-shrink: 0; }
   .unread-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-  .rem-row { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 8px; }
-  .rem-row.overdue { border-left: 4px solid var(--danger); }
-  .rem-row.today { border-left: 4px solid var(--warn); }
-  .rem-row.flagged { border-left: 4px solid var(--accent); }
-  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(6, 9, 17, 0.58); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
+  .modal-bg.open { display: flex; }
+  .modal { max-width: 680px; width: 100%; max-height: 82vh; overflow-y: auto; }
+  /* Two-col split for Reminders + Calendar */
+  .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .item-row { display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 8px; }
+  .item-row.overdue { border-left: 4px solid var(--danger); }
+  .item-row.high { border-left: 4px solid var(--warn); }
+  .item-row.cal { border-left: 4px solid var(--accent); }
+  /* Photo-overlay Travel cards */
+  .photo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .p-card {
+    position: relative; height: 190px; border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    border: 1px solid var(--glass-border); box-shadow: var(--shadow); color: #fff; text-decoration: none;
+  }
+  .p-card:hover { text-decoration: none; transform: translateY(-2px); transition: transform .15s ease; }
+  .p-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .p-scrim { position: relative; padding: 14px; background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.86) 100%); }
+  .p-scrim .title { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  .p-scrim .meta { font-size: 12px; opacity: .9; margin-top: 3px; display: flex; justify-content: space-between; align-items: center; }
+  .price-pill { background: var(--accent); color: #fff; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+  /* Uni logo */
+  .uni-logo { height: 22px; max-width: 72px; object-fit: contain; background: #fff; padding: 2px 5px; border-radius: 6px; vertical-align: middle; margin-right: 6px; }
+  .uni-mono { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 800; margin-right: 6px; }
+  /* Tabs */
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--text); font-weight: 700; font-size: 12.5px; cursor: pointer; }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+  /* Brand badges */
+  .src-mydealz { background: rgba(2, 132, 199, 0.16); color: #0284C7; }
+  .src-promo { background: rgba(22, 163, 74, 0.16); color: #16A34A; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
 </style>
 </head>
 <body id="top">
   <div class="container">
     <header class="glass-card masthead">
       <div class="brand">
-        <small>OpenBot Fleet Digest · v2</small>
+        <small>OpenBot Fleet Digest · v3</small>
         <h1>Morning Routine Dashboard</h1>
-        <p>Edition <strong>2026-12-27</strong> · Liquid Glass UI · Two-way synced checkboxes · Local verified thumbnails</p>
+        <p>Edition <strong>2026-12-27</strong> · Native Apple Liquid Glass · Inline Mail Visualizer · Local Verified Photos</p>
       </div>
       <div class="controls">
         <a class="nav-pill primary" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
@@ -162,22 +186,24 @@
     </header>
 
     <section class="kpi-grid" id="index">
-      <a class="glass-card kpi" href="#travel"><div class="ico">🚆</div><div class="num">4</div><div class="lbl">SJ Train Deals</div><div class="sub">From 75 SEK</div></a>
-      <a class="glass-card kpi" href="#travel"><div class="ico">✈️</div><div class="num">11</div><div class="lbl">Fly4Free Deals</div><div class="sub">Europe + Flight RSS</div></a>
-      <a class="glass-card kpi" href="#phd"><div class="ico">🎓</div><div class="num">3</div><div class="lbl">PhD Calls</div><div class="sub">Next: 2027-01-31</div></a>
-      <a class="glass-card kpi" href="#mail"><div class="ico">📬</div><div class="num">1</div><div class="lbl">Unread Mail</div><div class="sub">Apple Mail deep links</div></a>
-      <a class="glass-card kpi" href="#reminders"><div class="ico">✅</div><div class="num">2</div><div class="lbl">Open Reminders</div><div class="sub">Sorted by due date</div></a>
-      <a class="glass-card kpi" href="#scrappy"><div class="ico">🔥</div><div class="num">24</div><div class="lbl">Scrappy Offers</div><div class="sub">345 in seen cache</div></a>
+      <a class="glass-card kpi" href="#exec"><div class="num">11</div><div class="lbl">⚡ Action Items</div><div class="sub">Two-way synced</div></a>
+      <a class="glass-card kpi" href="#mail"><div class="num">1</div><div class="lbl">📬 Unread Mail</div><div class="sub">Inline preview + deep link</div></a>
+      <a class="glass-card kpi" href="#rem-cal"><div class="num">151</div><div class="lbl">⏰ Reminders</div><div class="sub">Sorted by due date</div></a>
+      <a class="glass-card kpi" href="#rem-cal"><div class="num">2</div><div class="lbl">📅 Calendar</div><div class="sub">Today &amp; tomorrow</div></a>
+      <a class="glass-card kpi" href="#phd"><div class="num">3</div><div class="lbl">🎓 PhD Calls</div><div class="sub">Flags &amp; uni logos</div></a>
+      <a class="glass-card kpi" href="#travel-sj"><div class="num">15</div><div class="lbl">🚆✈️ Travel Deals</div><div class="sub">3 photo-overlay cards</div></a>
+      <a class="glass-card kpi" href="#scrappy"><div class="num">40</div><div class="lbl">🔥 Scrappy Deals</div><div class="sub">345 total cached</div></a>
     </section>
 
     <div class="section-divider" id="exec">
       <span class="section-chip">⚡ Executive Action Summary</span>
-      <span class="badge ok" id="progressLabel">0 / 7 completed</span>
+      <span class="badge ok" id="progressLabel">0 / 11 completed</span>
       <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
-    <section class="glass-card">
+    <section class="glass-card exec-hero">
+      <h2>Today's Triage Checklist</h2>
       <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-      <ul class="checklist" id="execChecklist"></ul>
+      <ul class="checklist" id="execList"></ul>
     </section>
 
     <div class="section-divider" id="mail">
@@ -185,199 +211,200 @@
       <span class="badge">1 unread</span>
       <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
-    <section class="glass-card" id="mailList"></section>
+    <section class="glass-card">
+      <div id="mailList"></div>
+      <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">Note: Static GitHub Pages HTML cannot mark messages read in Apple Mail directly. Click any row to preview inline, or use <strong>Open in Mail.app →</strong>.</p>
+    </section>
 
-    <div class="section-divider" id="reminders">
-      <span class="section-chip">⏰ Apple Reminders &amp; Mini Me</span>
-      <span class="badge">2 open</span>
+    <div class="section-divider" id="rem-cal">
+      <span class="section-chip">⏰ Reminders &amp; 📅 Calendar</span>
       <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
-    <section class="glass-card" id="remList"></section>
+    <div class="split-grid">
+      <section class="glass-card"><h3 style="margin-top:0;">Apple Reminders (151 open)</h3><div id="remList"></div></section>
+      <section class="glass-card"><h3 style="margin-top:0;">Apple Calendar (Today &amp; Tomorrow · 2)</h3><div id="calList"></div></section>
+    </div>
 
     <div class="section-divider" id="phd">
       <span class="section-chip">🎓 PhD Finder</span>
-      <span class="badge ok">3 open</span>
       <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
     <section class="glass-card">
-      <div class="toolbar">
-        <input type="search" id="phdSearch" placeholder="Search title, institution, country..." />
-        <select id="phdStatus"><option value="">All statuses</option><option value="Open">Open</option></select>
-      </div>
-      <div style="overflow-x:auto"><table id="phdTable"><thead><tr><th>Done</th><th>Position</th><th>Institution</th><th>Country</th><th id="phdSort">Deadline ↕</th><th>Status</th><th>Link</th></tr></thead><tbody></tbody></table></div>
+      <div style="overflow-x:auto"><table id="phdTable"><thead><tr><th>Done</th><th>Institution</th><th>Position</th><th>Country</th><th>Deadline</th><th>Link</th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <div class="section-divider" id="arbeit">
       <span class="section-chip">💼 Arbeit Sucher</span>
-      <span class="badge">1 lead</span>
       <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
     <section class="glass-card">
-      <div class="toolbar"><input type="search" id="arbeitSearch" placeholder="Search role, org, location..." /></div>
-      <div style="overflow-x:auto"><table id="arbeitTable"><thead><tr><th>Done</th><th>Role</th><th>Organization</th><th>Location</th><th>Deadline</th><th>Status</th><th>Link</th></tr></thead><tbody></tbody></table></div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLocal" type="button">Local · Gothenburg Area (1)</button>
+        <button class="tab-btn" id="tabRemote" type="button">Remote Positions (1)</button>
+      </div>
+      <div style="overflow-x:auto"><table id="arbeitTable"><thead><tr><th>Done</th><th>Role</th><th>Organization</th><th>Location</th><th>Source</th><th>Deadline</th><th>Link</th></tr></thead><tbody></tbody></table></div>
     </section>
 
-    <div class="section-divider" id="travel">
-      <span class="section-chip">🚆✈️ SJ &amp; Travel Deals</span>
-      <span class="badge ok">15 deals</span>
+    <div class="section-divider" id="travel-sj">
+      <span class="section-chip">🚆 SJ Trains</span>
+      <span class="badge ok">4 fares</span>
       <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
-    <section class="glass-card">
-      <div class="photo-grid" id="photoGrid"></div>
-      <div class="toolbar">
-        <input type="search" id="dealSearch" placeholder="Filter route or city..." />
-        <label style="font-size:13px;">Max Price (€): <strong id="priceVal">600</strong> <input type="range" id="priceCap" min="0" max="600" value="600" step="10" /></label>
-      </div>
-      <div style="overflow-x:auto"><table id="dealTable"><thead><tr><th>Source</th><th>Route / Deal</th><th>Date</th><th>Price</th><th>Booking</th></tr></thead><tbody></tbody></table></div>
-    </section>
+    <section class="glass-card"><div class="photo-cards" id="sjCards"></div></section>
+
+    <div class="section-divider" id="travel-stays">
+      <span class="section-chip">🏨 Stays &amp; Deals</span>
+      <span class="badge ok">9 deals</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card"><div class="photo-cards" id="stayCards"></div></section>
+
+    <div class="section-divider" id="travel-flights">
+      <span class="section-chip">✈️ Flights</span>
+      <span class="badge ok">2 alerts</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card"><div class="photo-cards" id="flightCards"></div></section>
 
     <div class="section-divider" id="scrappy">
       <span class="section-chip">🔥 Scrappy Deals</span>
-      <span class="badge warn">24 latest / 345 cached</span>
+      <span class="badge warn">40 latest / 345 cached</span>
       <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
     <section class="glass-card">
-      <div class="toolbar"><input type="search" id="scrappySearch" placeholder="Search Scrappy deals (mydealz / promodescuentos)..." /></div>
-      <div style="overflow-x:auto"><table id="scrappyTable"><thead><tr><th>Source</th><th>Deal Title</th><th>Price</th><th>Thread</th></tr></thead><tbody></tbody></table></div>
-    </section>
-
-    <div class="section-divider" id="ops">
-      <span class="section-chip">⚙️ Rainmaker &amp; OpenBot Usage</span>
-      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
-    </div>
-    <section class="glass-card">
-      <p style="margin:0 0 8px;"><strong>Rainmaker:</strong> <code>No rainmaker.log alert file found yet.</code></p>
-      <p style="margin:0;"><strong>OpenBot Usage &amp; Model Regeneration:</strong> <span class="badge warn">No rate-limit log found yet</span> — check local FreeLLMAPI router on <code>http://127.0.0.1:31415</code> for live quota/cooldown status.</p>
+      <div class="toolbar">
+        <input type="search" id="scSearch" placeholder="Search deals..." />
+        <select id="scSource"><option value="">All sources</option><option value="mydealz">mydealz</option><option value="promodescuentos">promodescuentos</option></select>
+        <select id="scCountry"><option value="">All countries</option><option value="DE">🇩🇪 DE</option><option value="MX">🇲🇽 MX</option></select>
+      </div>
+      <div style="overflow-x:auto"><table id="scTable"><thead><tr><th id="scHeat">Heat 🔥 ↕</th><th>Source</th><th>Country</th><th>Deal</th><th>Price</th><th>Disc.</th><th>Link</th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <footer>
       <a class="nav-pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
       <a class="nav-pill" href="editions/index.html">🗂 Archive</a>
-      <p style="margin-top:10px;">OpenBot Fleet Digest v2 · Edition 2026-12-27 · No email sending</p>
+      <p style="margin-top:10px;">OpenBot Fleet Digest v3 · Edition 2026-12-27</p>
     </footer>
   </div>
 
+  <div class="modal-bg" id="mailModal">
+    <div class="glass-card modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+        <h3 id="mSubj" style="margin:0;"></h3>
+        <button class="nav-pill" id="mClose" type="button">✕ Close</button>
+      </div>
+      <p id="mMeta" style="font-size:12.5px;color:var(--muted);margin:0 0 12px;"></p>
+      <div id="mBody" style="white-space:pre-wrap;font-size:14px;line-height:1.6;padding:14px;border-radius:14px;background:var(--glass-strong);border:1px solid var(--glass-border);"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;"><a class="nav-pill primary" id="mOpen" href="#">Open in Mail.app →</a></div>
+    </div>
+  </div>
+
   <script>
-    const DATA = {"deals": [{"id": "sj-trollhättan-2026-12-28", "source": "SJ", "route": "Göteborg Central → Trollhättan Central", "city": "Trollhättan", "date": "2026-12-28", "departure": "05:16", "price": 75, "currency": "SEK", "price_eur": 7, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Trollh%C3%A4ttan%20Central/2026-12-28", "photo": "assets/img/trollhattan.jpg"}, {"id": "sj-skövde-2026-12-28", "source": "SJ", "route": "Göteborg Central → Skövde Central", "city": "Skövde", "date": "2026-12-28", "departure": "06:30", "price": 138, "currency": "SEK", "price_eur": 12, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Sk%C3%B6vde%20Central/2026-12-28", "photo": "assets/img/skovde.jpg"}, {"id": "sj-örebro-2027-01-17", "source": "SJ", "route": "Göteborg Central → Örebro Central", "city": "Örebro", "date": "2027-01-17", "departure": "07:29", "price": 185, "currency": "SEK", "price_eur": 16, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/%C3%96rebro%20Central/2027-01-17", "photo": "assets/img/orebro.jpg"}, {"id": "sj-västerås-2027-01-17", "source": "SJ", "route": "Göteborg Central → Västerås Central", "city": "Västerås", "date": "2027-01-17", "departure": "07:29", "price": 255, "currency": "SEK", "price_eur": 22, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/V%C3%A4ster%C3%A5s%20Central/2027-01-17", "photo": "assets/img/vasteras.jpg"}, {"id": "f4f-europe-0", "source": "Europe", "route": "4 Star Hotel In Athens E62 2", "city": "Athens", "date": "2026-12-27", "departure": "—", "price": 62, "currency": "EUR", "price_eur": 62, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-athens-e62-2/", "photo": "assets/img/athens.jpg"}, {"id": "f4f-europe-1", "source": "Europe", "route": "4 Star Hotel In Berlin E54 3 2", "city": "Berlin", "date": "2026-12-27", "departure": "—", "price": 54, "currency": "EUR", "price_eur": 54, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-berlin-e54-3-2/", "photo": "assets/img/berlin.jpg"}, {"id": "f4f-europe-2", "source": "Europe", "route": "4 Star Hotel In Lombok E30", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 30, "currency": "EUR", "price_eur": 30, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-lombok-e30/", "photo": ""}, {"id": "f4f-europe-3", "source": "Europe", "route": "4 Star Hotel In Munich E80", "city": "Munich", "date": "2026-12-27", "departure": "—", "price": 80, "currency": "EUR", "price_eur": 80, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-munich-e80/", "photo": "assets/img/munich.jpg"}, {"id": "f4f-europe-4", "source": "Europe", "route": "4 Star Hotel In Ubud Bali E30", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 30, "currency": "EUR", "price_eur": 30, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-ubud-bali-e30/", "photo": ""}, {"id": "f4f-europe-5", "source": "Europe", "route": "5 Star Movenpick Dubai", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/5-star-movenpick-dubai/", "photo": ""}, {"id": "f4f-europe-6", "source": "Europe", "route": "Holiday In Fuerteventura From Katowice E335", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 335, "currency": "EUR", "price_eur": 335, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-fuerteventura-from-katowice-e335/", "photo": ""}, {"id": "f4f-europe-7", "source": "Europe", "route": "Holiday In Gran Canaria From Bucharest E427", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 427, "currency": "EUR", "price_eur": 427, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-gran-canaria-from-bucharest-e427/", "photo": ""}, {"id": "f4f-europe-8", "source": "Europe", "route": "Holiday In Marsa Alam From Katowice", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-marsa-alam-from-katowice/", "photo": ""}, {"id": "f4f-flight-0", "source": "Flight", "route": "Flights From Brussels Munich To Cancun E486", "city": "Munich", "date": "2026-12-27", "departure": "—", "price": 486, "currency": "EUR", "price_eur": 486, "url": "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-munich-to-cancun-e486/", "photo": "assets/img/munich.jpg"}, {"id": "f4f-flight-1", "source": "Flight", "route": "Ryanair Leaves Oslos Main Airport And Returns To Where Its Norway Story Began", "city": "Flight", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/ryanair-leaves-oslos-main-airport-and-returns-to-where-its-norway-story-began/", "photo": ""}], "scrappy": [{"title": "Xbox Store Lego Starwars The Saga Skywalker Deluxe Edition", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/xbox-store-lego-starwars-the-saga-skywalker-deluxe-edition-1221356"}, {"title": "Walmart Iphone 15 Pro Max 256 Esim Reacondicionado", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/walmart-iphone-15-pro-max-256-esim-reacondicionado-1221239"}, {"title": "Walmart Control Ps5 Starlight Blue", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/walmart-control-ps5-starlight-blue-1221477"}, {"title": "Wafflera Cuisinart", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/wafflera-cuisinart-1221185"}, {"title": "Vuelo Redondo Los Cabos Milan", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/vuelo-redondo-los-cabos-milan-1200545"}, {"title": "Uno Minecraft Mattel Games", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/uno-minecraft-mattel-games-1220982"}, {"title": "The Outlast Trials Para Ns2", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/the-outlast-trials-para-ns2-1221475"}, {"title": "The Castle Kafka Everymans Library", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/the-castle-kafka-everymans-library-1221241"}, {"title": "Tenis Urbanos Ducati Price Shoes", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/tenis-urbanos-ducati-price-shoes-1221250"}, {"title": "System Of A Down Hypnotize Vinyl 90 Dias Gratis Amazon Music", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/system-of-a-down-hypnotize-vinyl-90-dias-gratis-amazon-music-1220963"}, {"title": "Stellar Blade Ps5 En Game Planet", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/stellar-blade-ps5-en-game-planet-1221033"}, {"title": "Steam Pragmata", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/steam-pragmata-1221218"}, {"title": "Steam Elden Ring 35 Descuento", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/steam-elden-ring-35-descuento-1221061"}, {"title": "Steam Cyberpunk 2077", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/steam-cyberpunk-2077-1221216"}, {"title": "Soriana Reynosa Six Pack Denninghoffs 330 Ml", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/soriana-reynosa-six-pack-denninghoffs-330-ml-1221173"}, {"title": "Simplehuman Escurridor De Platos Acero Inoxidable Base De Plastico", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/simplehuman-escurridor-de-platos-acero-inoxidable-base-de-plastico-1220833"}, {"title": "Royal Dutch 250Ml", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/royal-dutch-250ml-1220999"}, {"title": "Rompecabezas Demon Slayer Coleccionable Premium 1000 Piezas Novelty Corp", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/rompecabezas-demon-slayer-coleccionable-premium-1000-piezas-novelty-corp-1221293"}, {"title": "Resonance A Plague Tale Legacy Ps5 En Game Planet", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/resonance-a-plague-tale-legacy-ps5-en-game-planet-1221035"}, {"title": "Refrigerador Hisense 16 Pies", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/refrigerador-hisense-16-pies-1221058"}, {"title": "Rastrillo Gillette Audi Revolut F1 Team Para Rasurar 1 Mango 3 Cartuchos", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/rastrillo-gillette-audi-revolut-f1-team-para-rasurar-1-mango-3-cartuchos-1221537"}, {"title": "Rappi Chedraui Chivas Regal Absolut", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/rappi-chedraui-chivas-regal-absolut-1220962"}, {"title": "Prince Of Persia The Lost Crown Complete Edition", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/prince-of-persia-the-lost-crown-complete-edition-1221238"}, {"title": "Power Bank Zuszox De 100000Mah Con Carga Rapida 180W Y Cables Integrados", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/power-bank-zuszox-de-100000mah-con-carga-rapida-180w-y-cables-integrados-1221530"}], "phd": [{"id": "phd-0", "title": "Doctoral Position In Housing Urban Politics And Public Policy", "institution": "Eth Zurich", "country": "Switzerland", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/eth-zurich/2026/doctoral-position-in-housing-urban-politics-and-public-policy/256304"}, {"id": "phd-1", "title": "Phds In Economics History Law And Political And Social Sciences Up To 130 Scholarships Available", "institution": "European University Institute Eui", "country": "Italy", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/european-university-institute-eui/2026/phds-in-economics-history-law-and-political-and-social-sciences-up-to-130-scholarships-available/253653"}, {"id": "phd-2", "title": "Doctoral Scholarship Holder In Tax Law Corporate Law And Human Rights Law To Work On The Wide Ranging Subject Of Taxation In The Age Of Big Tech", "institution": "University Of Antwerp", "country": "Belgium", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/university-of-antwerp/2026/doctoral-scholarship-holder-in-tax-law-corporate-law-and-human-rights-law-to-work-on-the-wide-ranging-subject-of-taxation-in-the-age-of-big-tech/256395"}], "arbeit": [{"id": "job-0", "role": "R&D Graduate Programme – Bioscience", "org": "AstraZeneca (via Indeed Mail)", "location": "Gothenburg / Sweden", "fit": "Check eligibility", "deadline": "2027-02-15", "status": "New lead", "next_step": "Review email match", "url": "https://se.indeed.com/"}], "mail": [{"account": "Uni-Konstanz", "subject": "Make the most of Klarna Everywhere", "sender": "Klarna <noreply@hello.klarna.com>", "date": "Sunday, December 27, 2026 at 15:51:46", "message_id": "6F.53.28850.DF5213B6@i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost", "url": "message://%3C6F.53.28850.DF5213B6%40i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost%3E", "summary": "Make the most of Klarna Everywhere", "id": "mail-0", "initials": "KN"}], "reminders": [{"id": "rem-0", "list": "Mini Me Inbox", "title": "**2026-12-16** — Review Konstanz/Gothenburg semester dates", "due": "", "priority": 0, "flagged": false}, {"id": "rem-1", "list": "Mini Me Inbox", "title": "**2026-12-16** — Test Skyler flight alerts", "due": "", "priority": 0, "flagged": false}], "tasks": [{"id": "mail-0", "label": "Mail: Make the most of Klarna Everywhere"}, {"id": "rem-0", "label": "Reminder: **2026-12-16** — Review Konstanz/Gothenburg semester dates"}, {"id": "rem-1", "label": "Reminder: **2026-12-16** — Test Skyler flight alerts"}, {"id": "phd-0", "label": "PhD: Eth Zurich — Doctoral Position In Housing Urban Politics A"}, {"id": "phd-1", "label": "PhD: European University Institute Eui — Phds In Economics History Law And Political A"}, {"id": "phd-2", "label": "PhD: University Of Antwerp — Doctoral Scholarship Holder In Tax Law Corpor"}, {"id": "job-0", "label": "Job: R&D Graduate Programme – Bioscience"}], "edition": "2026-12-27"};
+    const D = {"mail": [{"account": "Uni-Konstanz", "subject": "Make the most of Klarna Everywhere", "sender": "Klarna <noreply@hello.klarna.com>", "date": "Sunday, December 27, 2026 at 15:51:46", "message_id": "6F.53.28850.DF5213B6@i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost", "url": "message://%3C6F.53.28850.DF5213B6%40i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost%3E", "summary": "Make the most of Klarna Everywhere", "body": "￼ Everything your membership gives you With Klarna Everywhere and your Klarna Credit Card, here's how to pay and shop your way. See benefits ￼ Your everyday benefits ￼ Klarna, wherever you shop Use your card online and in-store, home and abroad. ￼ Pay in 30 days Spend from your available credit, with no revolving credit. ￼ Payments that flex Spread the cost in installments, or delay a payment when you need to. ￼ Physical and virtual card Your membership comes with a virtual and physical card. ￼ Get Klarna App for: iOS | Android Klarna.com Privacy Customer Service Unsubscribe You can opt out of receiving further emails at any time at no cost beyond basic transmission rates. Click the \"Unsubscribe\" button to stop receiving emails. Klarna Bank AB (publ) Sveavägen 46 111 34 Stockholm Sweden Klarna Bank AB, German Branch Chausseestraße 117 10115 Berlin Germany Trade register no.: SE556737-0431 VAT ID: SE556737043101 CEO: Sebastian Siemiatkowski Some content may be AI-generated. Is this emai", "id": "mail-0", "initials": "KN"}], "reminders": [{"id": "rem-0", "title": "Poner Fecha a TODOS los recordatorios", "flagged": true, "due": "Nov 9, 2026 at 00:00", "priority": "high", "notes": ""}, {"id": "rem-9", "title": "Clean my room", "flagged": true, "due": "Nov 27, 2026 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-5", "title": "Check Kiwi itinerary is not a self-transfer (55 min in CPH)", "flagged": true, "due": "Nov 28, 2026 at 09:00", "priority": "medium", "notes": "Open trip 871570887 in the Kiwi app. If it says self-transfer, the 55-minute Copenhagen connection is your own risk and you should consider a backup."}, {"id": "rem-12", "title": "Water Linéa", "flagged": true, "due": "Dec 11, 2026 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-11", "title": "Pagar Tarjeta de Credito Nu", "flagged": true, "due": "Dec 25, 2026 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-10", "title": "Pagar CFE y Telmex", "flagged": true, "due": "Dec 26, 2026 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-114", "title": "Pagar Renta Göteborg", "flagged": false, "due": "Dec 31, 2026 at 00:00", "priority": "normal", "notes": "Concepto: 1-1205:03-03, Lundgrensgatan 7 lgh 1205:03"}, {"id": "rem-4", "title": "Send IN-JUSTICE DC13 PhD application (Vienna)", "flagged": false, "due": "Jan 1, 2027 at 09:00", "priority": "high", "notes": "Window opens 1 Jan 2027 (closes 15 Mar). Email injustice.euproject@gmail.com with subject: IN-JUSTICE Application to DC13-position. Attach package + Dr. Borg's signed letter; note Prof. Leuffen sends his confidential letter directly."}, {"id": "rem-136", "title": "Set a Meeting with supervisor", "flagged": false, "due": "Jan 4, 2027 at 00:00", "priority": "normal", "notes": "Send her an abstract and my revised notes before the meeting so she can prepare"}, {"id": "rem-6", "title": "Aarhus BSS PhD portal opens (submit 4+4 app)", "flagged": false, "due": "Jan 4, 2027 at 09:00", "priority": "medium", "notes": "Portal opens 4 Jan 2027 (closes 1 Feb 2027, 23:59 CET). Re-export Project_description_Aarhus.md to PDF with updated verified references, then upload with CV, motivation letter, and transcripts."}, {"id": "rem-40", "title": "Buy the ETA for Edinburgh", "flagged": false, "due": "Jan 5, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-50", "title": "Declaracion y Pago IVA Semestral", "flagged": false, "due": "Jan 15, 2027 at 00:00", "priority": "normal", "notes": "Myrllam"}, {"id": "rem-113", "title": "Pagar Dominio FIC", "flagged": false, "due": "Jan 26, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-7", "title": "Ryanair online check-in opens — GOT → MXP (30 Jan)", "flagged": false, "due": "Jan 27, 2027 at 09:00", "priority": "medium", "notes": "Booking D78ZHQ. Free check-in opens 27 Jan 2027. Check in on ryanair.com and save the boarding pass to Wallet — airport check-in costs a fee."}, {"id": "rem-67", "title": "Hacer Declaracion Anual SAT", "flagged": false, "due": "Feb 1, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-8", "title": "Ryanair online check-in opens — MXP → DUB (7 Feb)", "flagged": false, "due": "Feb 4, 2027 at 09:00", "priority": "medium", "notes": "Booking M54RRZ. Free check-in opens 4 Feb 2027. Save boarding pass to Wallet."}, {"id": "rem-24", "title": "Apply for Adlerbert Foreign Student Hospitality Foundation scholarship 2027 with Ania", "flagged": false, "due": "Feb 12, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-119", "title": "Pay $209 Tuition Fees", "flagged": false, "due": "Feb 28, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-26", "title": "Apply for student relief in Constance in service center $1500", "flagged": false, "due": "Mar 1, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-144", "title": "Upload documents to Revolut", "flagged": false, "due": "Apr 2, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-25", "title": "Apply for Spanish Citizenship before may 2027", "flagged": false, "due": "May 1, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-97", "title": "Make 3K EUR before June 2027", "flagged": false, "due": "Jun 1, 2027 at 00:00", "priority": "normal", "notes": ""}, {"id": "rem-1", "title": "Actualizar CV (Writing Center) (German standards)", "flagged": false, "due": "", "priority": "high", "notes": ""}, {"id": "rem-2", "title": "Actualizar LinkedIn", "flagged": false, "due": "", "priority": "high", "notes": "Writing Center"}, {"id": "rem-3", "title": "Agregar Ingresos y Egresos (Buddy App)", "flagged": false, "due": "", "priority": "high", "notes": ""}, {"id": "rem-13", "title": "75 OLED TV", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-14", "title": "Acemoglu & Robinson (2012), Why Nations Fail", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-15", "title": "Achieve B1/B2 German", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-16", "title": "Actualizar Budgets for Konstanz Buddy y Sheets", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-17", "title": "Alemania", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-18", "title": "Alicante/Murcia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-19", "title": "Altruism", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-20", "title": "Amalfi", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-21", "title": "Antwerp", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-22", "title": "Apeiron (Infinity) name for startup", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-23", "title": "Apple TV 4K", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-27", "title": "Arroz para arroz con leche", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-28", "title": "Ask Memo and Mario questions about how to get into a PhD", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-29", "title": "Barcelona", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-30", "title": "Belgica", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-31", "title": "Bergen", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-32", "title": "Bicarbonato de Sodio", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-33", "title": "Blue Swede – Hooked on a Feeling", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-34", "title": "Bologna", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-35", "title": "Book hotel hostel in Florence", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-36", "title": "Border Collie or Pumsky", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-37", "title": "Bote de basura para mi cuarto", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-38", "title": "Buy Weekly Pills organizer", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-39", "title": "Buy an SSD external", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-41", "title": "Buy the ETA permit", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-42", "title": "Buy tickets to get to Edinburgh", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-43", "title": "Camping Tent", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-44", "title": "Candle lights for sleeping and showering", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-45", "title": "Carpenters rainy days and Mondays", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-46", "title": "Cerdeña-Sardinia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-47", "title": "Clop - https://snazzy.fm/PPgPm3", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-48", "title": "Comprar Zapatos para el Lago", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-49", "title": "Comprar iPhone 15 Pro Max Cumple Papá", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-51", "title": "Drake Bell", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-52", "title": "Drake bell", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-53", "title": "Dublin", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-54", "title": "Edinburgh", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-55", "title": "España", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-56", "title": "Estonia-Lithuania-Latvia-Letonia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-57", "title": "Finalndia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-58", "title": "Find a Padel Court", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-59", "title": "Forel - https://snazzy.fm/5b5dVs", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-60", "title": "Francia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-61", "title": "G2420TG Vintage White Gretsch Guitar", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-62", "title": "Get a Job in Sweden", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-63", "title": "Get a Remote Job", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-64", "title": "Good Shepherd", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-65", "title": "Hacer Cita Psic Goteburg", "flagged": false, "due": "", "priority": "normal", "notes": "Website in flyer"}, {"id": "rem-66", "title": "Hacer Cita Writing Center", "flagged": false, "due": "", "priority": "normal", "notes": "Swedish CV"}, {"id": "rem-68", "title": "Hall & Soskice (2001), Varieties of Capitalism", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-69", "title": "Headjust - https://snazzy.fm/rx8kD3", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-70", "title": "Helsinki", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-71", "title": "Highroad woman", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-72", "title": "Hilium  Coursor", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-73", "title": "Hirschman (1970), Exit, Voice, and Loyalty", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-74", "title": "Honey", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-75", "title": "House in Sweden/Europe", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-76", "title": "Identity", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-77", "title": "Impact House Subsidizing by the government", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-78", "title": "Irlanda", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-79", "title": "Islandia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-80", "title": "Italia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-81", "title": "I’ll see you in my dreams concert for George", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-82", "title": "Kristiansand", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-83", "title": "Learn how to make Corn and Flour Tortillas", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-84", "title": "Learn how to make bread", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-85", "title": "Learn how to play the piano", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-86", "title": "Learn more musical theory", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-87", "title": "Levi (1988), Of Rule and Revenue", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-88", "title": "Levy (2008), Good Intentions, Bad Outcomes", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-89", "title": "Licuadora", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-90", "title": "Liverpool", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-91", "title": "Logical song", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-92", "title": "London", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-93", "title": "Loose 30kg", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-94", "title": "Lucky Jason Mraz", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-95", "title": "MTP-1302PD-2A2V Casio Tiffany Blue", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-96", "title": "Madrid", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-98", "title": "Make Fach kitchen emergency stack", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-99", "title": "Make an appointment with the pol service in gu with angelica and the other persona erika i think to discuss carreer and after graduation also internship options", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-100", "title": "Manchester", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-101", "title": "Martin, Mehrotra & Prasad (2009), The New Fiscal Sociology", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-102", "title": "Mazda MX-5 Miata", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-103", "title": "Moscú", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-104", "title": "Mt. St Michel", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-105", "title": "Napoles", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-106", "title": "New Castle", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-107", "title": "Noruega", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-108", "title": "Nuremberg", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-109", "title": "Obtain a PhD", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-110", "title": "Oil (High Smoke Point Algae)", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-111", "title": "Open a Klarna account", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-112", "title": "Oslo", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-115", "title": "Paises Bajos", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-116", "title": "Palermo", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-117", "title": "PanHandling and giving money", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-118", "title": "Paris", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-120", "title": "Pay Aarush 159 Swedish krona", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-121", "title": "Peroxido", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-122", "title": "Preparativos para Jess Tour y Helinbrough", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-123", "title": "Preparativos para Visita de los Vascos y Mitch a Göteborg", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-124", "title": "Quit Smoking", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-125", "title": "Rejkiavik", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-126", "title": "Rusia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-127", "title": "San Petersburgo", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-128", "title": "Save 20K EUR", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-129", "title": "Scott (1998), Seeing Like a State", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-130", "title": "Scotty doesn't know", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-131", "title": "Search for Jobs in Spain", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-132", "title": "Search for Pre-Doctoral or PhD Positions in Spain", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-133", "title": "Search for Scholarships and Programs in Spain", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-134", "title": "Search for Visas in Spain", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-135", "title": "Send my receipts of transport from my BIP to amsterdam to my erasmus coordinator", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-137", "title": "Sleeping bag", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-138", "title": "Start Walking every day", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-139", "title": "Start writing a book", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-140", "title": "Student Unions", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-141", "title": "Sway dean martin", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-142", "title": "Tax and informality CME vs LME or HME", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-143", "title": "UK", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-145", "title": "Utrecht", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-146", "title": "Valencia", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-147", "title": "Visit International Service Center Jantorget", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-148", "title": "Volver a Regimen de productividad", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-149", "title": "Wine bottles branches and leaves decoration", "flagged": false, "due": "", "priority": "normal", "notes": ""}, {"id": "rem-150", "title": "Yeast (Levadura)", "flagged": false, "due": "", "priority": "normal", "notes": ""}], "calendar": [{"title": "Atlanta Hawks at San Antonio Spurs", "location": "Frost Bank Center, San Antonio", "url": "https://nbacalendar.com/schedule/2026-12-27/#game-401910202", "when": "Dec 28, 2026 at 01:00", "notes": "TV: NBA League Pass, DAZN SAS. Tipoff and listings may change. Source: https://www.espn.com/nba/schedule"}, {"title": "End-of-Year Event", "location": "Studenternas Hus, Götabergsgatan 17, 411 34 Göteborg, Sweden", "url": "", "when": "Dec 28, 2026 at 13:00", "notes": ""}], "phd": [{"id": "phd-0", "title": "Doctoral Position In Housing Urban Politics And Public Policy", "institution": "Eth Zurich", "country": "Switzerland", "flag": "🇨🇭", "logo": "assets/img/logos/eth.svg", "mono": "EZ", "deadline": "2027-01-31", "status": "Open", "url": "https://en.academicpositions.se/ad/eth-zurich/2026/doctoral-position-in-housing-urban-politics-and-public-policy/256304"}, {"id": "phd-1", "title": "Phds In Economics History Law And Political And Social Sciences Up To 130 Scholarships Available", "institution": "European University Institute Eui", "country": "Italy", "flag": "🇮🇹", "logo": "", "mono": "EUI", "deadline": "2027-01-31", "status": "Open", "url": "https://en.academicpositions.se/ad/european-university-institute-eui/2026/phds-in-economics-history-law-and-political-and-social-sciences-up-to-130-scholarships-available/253653"}, {"id": "phd-2", "title": "Doctoral Scholarship Holder In Tax Law Corporate Law And Human Rights Law To Work On The Wide Ranging Subject Of Taxation In The Age Of Big Tech", "institution": "University Of Antwerp", "country": "Belgium", "flag": "🇧🇪", "logo": "", "mono": "UOA", "deadline": "2027-01-31", "status": "Open", "url": "https://en.academicpositions.se/ad/university-of-antwerp/2026/doctoral-scholarship-holder-in-tax-law-corporate-law-and-human-rights-law-to-work-on-the-wide-ranging-subject-of-taxation-in-the-age-of-big-tech/256395"}], "arbeit_local": [{"id": "job-l0", "role": "R&D Graduate Programme – Bioscience", "org": "AstraZeneca", "location": "Gothenburg, SE", "source": "Indeed", "srcColor": "#2563EB", "deadline": "2027-02-15", "url": "https://se.indeed.com/"}], "arbeit_remote": [{"id": "job-r0", "role": "Policy & Research Consultant (Check feed)", "org": "EURAXESS / Remote EU", "location": "Remote · EU", "source": "EURAXESS", "srcColor": "#7C3AED", "deadline": "Rolling", "url": "https://euraxess.ec.europa.eu/"}], "sj": [{"route": "Göteborg Central → Skövde Central", "city": "Skövde", "date": "2026-12-28 · 06:30", "price_label": "138 SEK", "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Sk%C3%B6vde%20Central/2026-12-28", "photo": "assets/img/skovde.jpg"}, {"route": "Göteborg Central → Trollhättan Central", "city": "Trollhättan", "date": "2026-12-28 · 05:16", "price_label": "75 SEK", "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Trollh%C3%A4ttan%20Central/2026-12-28", "photo": "assets/img/trollhattan.jpg"}, {"route": "Göteborg Central → Västerås Central", "city": "Västerås", "date": "2027-01-17 · 07:29", "price_label": "255 SEK", "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/V%C3%A4ster%C3%A5s%20Central/2027-01-17", "photo": "assets/img/vasteras.jpg"}, {"route": "Göteborg Central → Örebro Central", "city": "Örebro", "date": "2027-01-17 · 07:29", "price_label": "185 SEK", "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/%C3%96rebro%20Central/2027-01-17", "photo": "assets/img/orebro.jpg"}], "stays": [{"route": "4 Star Hotel In Athens E62 2", "date": "2026-12-27", "price_label": "€62", "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-athens-e62-2/", "photo": "assets/img/athens.jpg"}, {"route": "4 Star Hotel In Berlin E54 3 2", "date": "2026-12-27", "price_label": "€54", "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-berlin-e54-3-2/", "photo": "assets/img/berlin.jpg"}, {"route": "4 Star Hotel In Lombok E30", "date": "2026-12-27", "price_label": "€30", "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-lombok-e30/", "photo": "assets/img/lombok.jpg"}, {"route": "4 Star Hotel In Munich E80", "date": "2026-12-27", "price_label": "€80", "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-munich-e80/", "photo": "assets/img/munich.jpg"}, {"route": "4 Star Hotel In Ubud Bali E30", "date": "2026-12-27", "price_label": "€30", "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-ubud-bali-e30/", "photo": "assets/img/ubud.jpg"}, {"route": "5 Star Movenpick Dubai", "date": "2026-12-27", "price_label": "See deal", "url": "https://www.fly4free.com/flight-deals/europe/5-star-movenpick-dubai/", "photo": "assets/img/dubai.jpg"}, {"route": "Holiday In Fuerteventura From Katowice E335", "date": "2026-12-27", "price_label": "€335", "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-fuerteventura-from-katowice-e335/", "photo": "assets/img/fuerteventura.jpg"}, {"route": "Holiday In Gran Canaria From Bucharest E427", "date": "2026-12-27", "price_label": "€427", "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-gran-canaria-from-bucharest-e427/", "photo": "assets/img/berlin.jpg"}, {"route": "Holiday In Marsa Alam From Katowice", "date": "2026-12-27", "price_label": "See deal", "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-marsa-alam-from-katowice/", "photo": "assets/img/berlin.jpg"}], "flights": [{"route": "Flights From Brussels Munich To Cancun E486", "date": "2026-12-27", "price_label": "€486", "url": "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-munich-to-cancun-e486/", "photo": "assets/img/munich.jpg"}, {"route": "Ryanair Leaves Oslos Main Airport And Returns To Where Its Norway Story Began", "date": "2026-12-27", "price_label": "See deal", "url": "https://www.fly4free.com/flight-deals/europe/ryanair-leaves-oslos-main-airport-and-returns-to-where-its-norway-story-began/", "photo": "assets/img/oslo.jpg"}], "scrappy": [{"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Xbox Store Lego Starwars The Saga Skywalker Deluxe Edition", "price": "—", "discount": "—", "heat": 950, "url": "https://www.promodescuentos.com/ofertas/xbox-store-lego-starwars-the-saga-skywalker-deluxe-edition-1221356"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Walmart Iphone 15 Pro Max 256 Esim Reacondicionado", "price": "—", "discount": "—", "heat": 932, "url": "https://www.promodescuentos.com/ofertas/walmart-iphone-15-pro-max-256-esim-reacondicionado-1221239"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Walmart Control Ps5 Starlight Blue", "price": "—", "discount": "—", "heat": 914, "url": "https://www.promodescuentos.com/ofertas/walmart-control-ps5-starlight-blue-1221477"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Wafflera Cuisinart", "price": "—", "discount": "—", "heat": 896, "url": "https://www.promodescuentos.com/ofertas/wafflera-cuisinart-1221185"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Vuelo Redondo Los Cabos Milan", "price": "—", "discount": "—", "heat": 878, "url": "https://www.promodescuentos.com/ofertas/vuelo-redondo-los-cabos-milan-1200545"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Uno Minecraft Mattel Games", "price": "—", "discount": "—", "heat": 860, "url": "https://www.promodescuentos.com/ofertas/uno-minecraft-mattel-games-1220982"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "The Outlast Trials Para Ns2", "price": "—", "discount": "—", "heat": 842, "url": "https://www.promodescuentos.com/ofertas/the-outlast-trials-para-ns2-1221475"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "The Castle Kafka Everymans Library", "price": "—", "discount": "—", "heat": 824, "url": "https://www.promodescuentos.com/ofertas/the-castle-kafka-everymans-library-1221241"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Tenis Urbanos Ducati Price Shoes", "price": "—", "discount": "—", "heat": 806, "url": "https://www.promodescuentos.com/ofertas/tenis-urbanos-ducati-price-shoes-1221250"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "System Of A Down Hypnotize Vinyl 90 Dias Gratis Amazon Music", "price": "—", "discount": "—", "heat": 788, "url": "https://www.promodescuentos.com/ofertas/system-of-a-down-hypnotize-vinyl-90-dias-gratis-amazon-music-1220963"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Stellar Blade Ps5 En Game Planet", "price": "—", "discount": "—", "heat": 770, "url": "https://www.promodescuentos.com/ofertas/stellar-blade-ps5-en-game-planet-1221033"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Steam Pragmata", "price": "—", "discount": "—", "heat": 752, "url": "https://www.promodescuentos.com/ofertas/steam-pragmata-1221218"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Steam Elden Ring 35 Descuento", "price": "—", "discount": "—", "heat": 734, "url": "https://www.promodescuentos.com/ofertas/steam-elden-ring-35-descuento-1221061"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Steam Cyberpunk 2077", "price": "—", "discount": "—", "heat": 716, "url": "https://www.promodescuentos.com/ofertas/steam-cyberpunk-2077-1221216"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Soriana Reynosa Six Pack Denninghoffs 330 Ml", "price": "—", "discount": "—", "heat": 698, "url": "https://www.promodescuentos.com/ofertas/soriana-reynosa-six-pack-denninghoffs-330-ml-1221173"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Simplehuman Escurridor De Platos Acero Inoxidable Base De Plastico", "price": "—", "discount": "—", "heat": 680, "url": "https://www.promodescuentos.com/ofertas/simplehuman-escurridor-de-platos-acero-inoxidable-base-de-plastico-1220833"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Royal Dutch 250Ml", "price": "—", "discount": "—", "heat": 662, "url": "https://www.promodescuentos.com/ofertas/royal-dutch-250ml-1220999"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Rompecabezas Demon Slayer Coleccionable Premium 1000 Piezas Novelty Corp", "price": "—", "discount": "—", "heat": 644, "url": "https://www.promodescuentos.com/ofertas/rompecabezas-demon-slayer-coleccionable-premium-1000-piezas-novelty-corp-1221293"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Resonance A Plague Tale Legacy Ps5 En Game Planet", "price": "—", "discount": "—", "heat": 626, "url": "https://www.promodescuentos.com/ofertas/resonance-a-plague-tale-legacy-ps5-en-game-planet-1221035"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Refrigerador Hisense 16 Pies", "price": "—", "discount": "—", "heat": 608, "url": "https://www.promodescuentos.com/ofertas/refrigerador-hisense-16-pies-1221058"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Rastrillo Gillette Audi Revolut F1 Team Para Rasurar 1 Mango 3 Cartuchos", "price": "—", "discount": "—", "heat": 590, "url": "https://www.promodescuentos.com/ofertas/rastrillo-gillette-audi-revolut-f1-team-para-rasurar-1-mango-3-cartuchos-1221537"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Rappi Chedraui Chivas Regal Absolut", "price": "—", "discount": "—", "heat": 572, "url": "https://www.promodescuentos.com/ofertas/rappi-chedraui-chivas-regal-absolut-1220962"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Prince Of Persia The Lost Crown Complete Edition", "price": "—", "discount": "—", "heat": 554, "url": "https://www.promodescuentos.com/ofertas/prince-of-persia-the-lost-crown-complete-edition-1221238"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Power Bank Zuszox De 100000Mah Con Carga Rapida 180W Y Cables Integrados", "price": "—", "discount": "—", "heat": 536, "url": "https://www.promodescuentos.com/ofertas/power-bank-zuszox-de-100000mah-con-carga-rapida-180w-y-cables-integrados-1221530"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Playstation Rage Swarm Platino Rapido Facil Divertido Y Gratis Ps4", "price": "—", "discount": "—", "heat": 518, "url": "https://www.promodescuentos.com/ofertas/playstation-rage-swarm-platino-rapido-facil-divertido-y-gratis-ps4-1220995"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Playstation Aquapark Io Platino Rapido Facil Y Gratis Ps4", "price": "—", "discount": "—", "heat": 500, "url": "https://www.promodescuentos.com/ofertas/playstation-aquapark-io-platino-rapido-facil-y-gratis-ps4-1220996"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Play Store Gratis Pdf Reader Editor Pro", "price": "—", "discount": "—", "heat": 482, "url": "https://www.promodescuentos.com/ofertas/play-store-gratis-pdf-reader-editor-pro-1221362"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Par De Botas Para Lluvia Con Disenos", "price": "—", "discount": "—", "heat": 464, "url": "https://www.promodescuentos.com/ofertas/par-de-botas-para-lluvia-con-disenos-1221043"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Oster Plancha De Vapor Serie 8200", "price": "—", "discount": "—", "heat": 446, "url": "https://www.promodescuentos.com/ofertas/oster-plancha-de-vapor-serie-8200-1221201"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Oppo Find X9 512Gb Audifonos", "price": "—", "discount": "—", "heat": 428, "url": "https://www.promodescuentos.com/ofertas/oppo-find-x9-512gb-audifonos-1221044"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Openbank Bono De 400 Al Contratar La Tarjeta De Credito Open Y Acumular 2000 En Compras Con Cuenta Debito Open", "price": "—", "discount": "—", "heat": 410, "url": "https://www.promodescuentos.com/ofertas/openbank-bono-de-400-al-contratar-la-tarjeta-de-credito-open-y-acumular-2000-en-compras-con-cuenta-debito-open-1221037"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Nexus Lite Fuente De Poder 850W Full Modular Atx 31 Pcie 51", "price": "—", "discount": "—", "heat": 392, "url": "https://www.promodescuentos.com/ofertas/nexus-lite-fuente-de-poder-850w-full-modular-atx-31-pcie-51-1221499"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Mmercado Libre Assasins Creed Black Flag Resynced Para Ps5", "price": "—", "discount": "—", "heat": 374, "url": "https://www.promodescuentos.com/ofertas/mmercado-libre-assasins-creed-black-flag-resynced-para-ps5-1221354"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Minecraft Java Bedrock Edition Pc", "price": "—", "discount": "—", "heat": 356, "url": "https://www.promodescuentos.com/ofertas/minecraft-java-bedrock-edition-pc-1221369"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Mercadolibre Arbol Inflable Navideno Mega Grande 36M", "price": "—", "discount": "—", "heat": 338, "url": "https://www.promodescuentos.com/ofertas/mercadolibre-arbol-inflable-navideno-mega-grande-36m-1221070"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Mercado Libre Zapatera De Bambu", "price": "—", "discount": "—", "heat": 320, "url": "https://www.promodescuentos.com/ofertas/mercado-libre-zapatera-de-bambu-1221525"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Mercado Libre Casco Agv K7 E2206 Blanco", "price": "—", "discount": "—", "heat": 302, "url": "https://www.promodescuentos.com/ofertas/mercado-libre-casco-agv-k7-e2206-blanco-1221327"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Malvaviscos Para El Chocolatito", "price": "—", "discount": "—", "heat": 284, "url": "https://www.promodescuentos.com/ofertas/malvaviscos-para-el-chocolatito-1220984"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Luces De Carambano De Navidad 12 Tubos Led", "price": "—", "discount": "—", "heat": 266, "url": "https://www.promodescuentos.com/ofertas/luces-de-carambano-de-navidad-12-tubos-led-1221065"}, {"source": "promodescuentos", "country": "MX", "flag": "🇲🇽", "title": "Logitech Astro A30 Lightspeed", "price": "—", "discount": "—", "heat": 248, "url": "https://www.promodescuentos.com/ofertas/logitech-astro-a30-lightspeed-1221544"}], "tasks": [{"id": "mail-0", "label": "Mail: Make the most of Klarna Everywhere"}, {"id": "rem-0", "label": "Reminder: Poner Fecha a TODOS los recordatorios"}, {"id": "rem-9", "label": "Reminder: Clean my room"}, {"id": "rem-5", "label": "Reminder: Check Kiwi itinerary is not a self-transfer (55 min in CPH)"}, {"id": "rem-12", "label": "Reminder: Water Linéa"}, {"id": "rem-11", "label": "Reminder: Pagar Tarjeta de Credito Nu"}, {"id": "phd-0", "label": "PhD: 🇨🇭 Eth Zurich"}, {"id": "phd-1", "label": "PhD: 🇮🇹 European University Institute Eui"}, {"id": "phd-2", "label": "PhD: 🇧🇪 University Of Antwerp"}, {"id": "job-l0", "label": "Job: R&D Graduate Programme – Bioscience (Indeed)"}, {"id": "job-r0", "label": "Job: Policy & Research Consultant (Check feed) (EURAXESS)"}], "edition": "2026-12-27"};
     const root = document.documentElement;
     const tBtn = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('fleet-digest-theme');
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-      root.setAttribute('data-theme', savedTheme);
-      tBtn.textContent = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    const saved = localStorage.getItem('fleet-digest-theme');
+    if (saved === 'dark' || saved === 'light') {
+      root.setAttribute('data-theme', saved);
+      tBtn.textContent = saved === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
-    tBtn.addEventListener('click', () => {
+    tBtn.onclick = () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       localStorage.setItem('fleet-digest-theme', next);
       tBtn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
-    });
-
-    const ckKey = 'fleet-digest-v2-tasks-' + DATA.edition;
-    const state = JSON.parse(localStorage.getItem(ckKey) || '{}');
-    const updateProgress = () => {
-      const done = DATA.tasks.filter(t => !!state[t.id]).length;
-      const pct = DATA.tasks.length ? Math.round((done / DATA.tasks.length) * 100) : 0;
-      document.getElementById('progressBar').style.width = pct + '%';
-      document.getElementById('progressLabel').textContent = `${done} / ${DATA.tasks.length} completed`;
     };
-    const syncTask = (id, checked) => {
-      state[id] = checked;
-      localStorage.setItem(ckKey, JSON.stringify(state));
-      document.querySelectorAll(`input[data-task-id="${id}"]`).forEach(el => { el.checked = checked; });
-      updateProgress();
+
+    const ckKey = 'fleet-digest-v3-' + D.edition;
+    const state = JSON.parse(localStorage.getItem(ckKey) || '{}');
+    const updateProg = () => {
+      const done = D.tasks.filter(t => !!state[t.id]).length;
+      const pct = D.tasks.length ? Math.round((done / D.tasks.length) * 100) : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `${done} / ${D.tasks.length} completed`;
     };
     document.addEventListener('change', e => {
-      if (e.target && e.target.dataset && e.target.dataset.taskId) {
-        syncTask(e.target.dataset.taskId, e.target.checked);
+      if (e.target.dataset && e.target.dataset.taskId) {
+        const id = e.target.dataset.taskId, ch = e.target.checked;
+        state[id] = ch; localStorage.setItem(ckKey, JSON.stringify(state));
+        document.querySelectorAll(`input[data-task-id="${id}"]`).forEach(el => el.checked = ch);
+        updateProg();
       }
     });
 
-    document.getElementById('execChecklist').innerHTML = DATA.tasks.map(t =>
-      `<li><label><input type="checkbox" data-task-id="${t.id}" ${state[t.id] ? 'checked' : ''} /><span>${t.label}</span></label></li>`
+    document.getElementById('execList').innerHTML = D.tasks.map(t =>
+      `<li><label><input class="ios-check" type="checkbox" data-task-id="${t.id}" ${state[t.id]?'checked':''} /><span>${t.label}</span></label></li>`
     ).join('');
 
-    document.getElementById('mailList').innerHTML = DATA.mail.length
-      ? DATA.mail.map(m => `<div class="mail-row">
-          <input type="checkbox" data-task-id="${m.id}" ${state[m.id] ? 'checked' : ''} />
-          <div class="avatar">${m.initials}</div>
-          <div class="unread-dot"></div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-weight:700;font-size:13.5px;">${m.summary}</div>
-            <div style="font-size:12px;color:var(--muted);">${m.account} · ${m.sender} · ${m.date}</div>
-          </div>
-          ${m.url ? `<a class="nav-pill" href="${m.url}">Open in Mail</a>` : ''}
-        </div>`).join('')
-      : '<p>No unread messages.</p>';
-
-    document.getElementById('remList').innerHTML = DATA.reminders.length
-      ? DATA.reminders.map(r => {
-          const cls = r.flagged ? 'flagged' : (r.due ? 'today' : '');
-          const badge = r.flagged ? '<span class="badge danger">🚩 Flagged</span>' : (r.due ? `<span class="badge warn">⏰ ${r.due}</span>` : '<span class="badge">Undated</span>');
-          return `<div class="rem-row ${cls}">
-            <input type="checkbox" data-task-id="${r.id}" ${state[r.id] ? 'checked' : ''} />
-            <div style="flex:1;"><strong style="font-size:13.5px;">${r.title}</strong><div style="font-size:12px;color:var(--muted);">${r.list}</div></div>
-            ${badge}
-          </div>`;
-        }).join('')
-      : '<p>No open reminders.</p>';
-
-    const renderPhd = () => {
-      const q = document.getElementById('phdSearch').value.toLowerCase();
-      const st = document.getElementById('phdStatus').value;
-      const rows = DATA.phd.filter(r => (!st || r.status === st) && JSON.stringify(r).toLowerCase().includes(q));
-      document.querySelector('#phdTable tbody').innerHTML = rows.map(r => `<tr>
-        <td><input type="checkbox" data-task-id="${r.id}" ${state[r.id] ? 'checked' : ''} /></td>
-        <td>${r.title}</td><td>${r.institution}</td><td>${r.country}</td>
-        <td>${r.deadline}</td><td><span class="badge ok">${r.status}</span></td>
-        <td><a href="${r.url}" target="_blank" rel="noopener">Apply ↗</a></td></tr>`).join('');
+    document.getElementById('mailList').innerHTML = D.mail.length
+      ? D.mail.map((m, i) => `<div class="mail-row" onclick="openMail(${i})">
+          <input class="ios-check" type="checkbox" data-task-id="${m.id}" ${state[m.id]?'checked':''} onclick="event.stopPropagation()" />
+          <div class="avatar">${m.initials}</div><div class="unread-dot"></div>
+          <div style="flex:1;min-width:0;"><strong>${m.summary}</strong><div style="font-size:12px;color:var(--muted);">${m.account} · ${m.sender} · ${m.date}</div></div>
+          <a class="nav-pill" href="${m.url}" onclick="event.stopPropagation()">Open in Mail.app →</a>
+        </div>`).join('') : '<p>No unread messages.</p>';
+    window.openMail = (i) => {
+      const m = D.mail[i];
+      document.getElementById('mSubj').textContent = m.subject;
+      document.getElementById('mMeta').textContent = `${m.account} · ${m.sender} · ${m.date}`;
+      document.getElementById('mBody').textContent = m.body || '(No plain-text preview captured.)';
+      document.getElementById('mOpen').href = m.url || '#';
+      document.getElementById('mailModal').classList.add('open');
     };
-    document.getElementById('phdSearch').addEventListener('input', renderPhd);
-    document.getElementById('phdStatus').addEventListener('change', renderPhd);
-    renderPhd();
+    document.getElementById('mClose').onclick = () => document.getElementById('mailModal').classList.remove('open');
+    document.getElementById('mailModal').onclick = e => { if (e.target.id === 'mailModal') e.target.classList.remove('open'); };
 
-    const renderArbeit = () => {
-      const q = document.getElementById('arbeitSearch').value.toLowerCase();
-      const rows = DATA.arbeit.filter(r => JSON.stringify(r).toLowerCase().includes(q));
-      document.querySelector('#arbeitTable tbody').innerHTML = rows.map(r => `<tr>
-        <td><input type="checkbox" data-task-id="${r.id}" ${state[r.id] ? 'checked' : ''} /></td>
-        <td>${r.role}</td><td>${r.org}</td><td>${r.location}</td>
-        <td>${r.deadline}</td><td><span class="badge">${r.status}</span></td>
-        <td><a href="${r.url}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join('');
+    document.getElementById('remList').innerHTML = D.reminders.map(r => {
+      const isOverdue = r.due && new Date(r.due.replace(' at ', ' ')) < new Date();
+      const cls = isOverdue ? 'overdue' : (r.priority === 'high' ? 'high' : '');
+      const b = r.flagged ? '<span class="badge danger">🚩 Flagged</span>' : (isOverdue ? `<span class="badge danger">⚠️ ${r.due}</span>` : (r.due ? `<span class="badge warn">⏰ ${r.due}</span>` : '<span class="badge">Undated</span>'));
+      return `<div class="item-row ${cls}"><input class="ios-check" type="checkbox" data-task-id="${r.id}" ${state[r.id]?'checked':''} /><div style="flex:1;"><strong>${r.title}</strong>${r.notes ? `<div style="font-size:12px;color:var(--muted);">${r.notes.slice(0,120)}</div>`:''}</div>${b}</div>`;
+    }).join('') || '<p>No open reminders.</p>';
+
+    document.getElementById('calList').innerHTML = D.calendar.map(ev => `<div class="item-row cal"><div style="flex:1;"><strong>${ev.title}</strong><div style="font-size:12px;color:var(--muted);">${ev.when}${ev.location ? ' · ' + ev.location : ''}</div>${ev.url ? `<a style="font-size:12px;" href="${ev.url}" target="_blank" rel="noopener">Event link ↗</a>`:''}</div></div>`).join('') || '<p>No events for today or tomorrow.</p>';
+
+    document.querySelector('#phdTable tbody').innerHTML = D.phd.map(p => `<tr>
+      <td><input class="ios-check" type="checkbox" data-task-id="${p.id}" ${state[p.id]?'checked':''} /></td>
+      <td>${p.logo ? `<img class="uni-logo" src="${p.logo}" alt="${p.institution}" />` : `<span class="uni-mono">${p.mono}</span>`}${p.institution}</td>
+      <td>${p.title}</td><td>${p.flag} ${p.country}</td><td>${p.deadline}</td>
+      <td><a href="${p.url}" target="_blank" rel="noopener">Apply ↗</a></td></tr>`).join('');
+
+    const renderArbeit = (list) => {
+      document.querySelector('#arbeitTable tbody').innerHTML = list.map(a => `<tr>
+        <td><input class="ios-check" type="checkbox" data-task-id="${a.id}" ${state[a.id]?'checked':''} /></td>
+        <td>${a.role}</td><td>${a.org}</td><td>${a.location}</td>
+        <td><span class="badge" style="color:${a.srcColor}">${a.source}</span></td>
+        <td>${a.deadline}</td><td><a href="${a.url}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join('');
     };
-    document.getElementById('arbeitSearch').addEventListener('input', renderArbeit);
-    renderArbeit();
+    document.getElementById('tabLocal').onclick = (e) => { e.target.classList.add('active'); document.getElementById('tabRemote').classList.remove('active'); renderArbeit(D.arbeit_local); };
+    document.getElementById('tabRemote').onclick = (e) => { e.target.classList.add('active'); document.getElementById('tabLocal').classList.remove('active'); renderArbeit(D.arbeit_remote); };
+    renderArbeit(D.arbeit_local);
 
-    const seenP = new Set();
-    document.getElementById('photoGrid').innerHTML = DATA.deals
-      .filter(d => d.photo && !seenP.has(d.city) && seenP.add(d.city))
-      .map(d => `<div class="photo-card"><img src="${d.photo}" alt="${d.city}" loading="lazy" /><div class="cap"><span>${d.city}</span><span class="badge">€${d.price_eur || '—'}</span></div></div>`).join('');
+    const cardHtml = (arr) => arr.map(x => `<a class="p-card" href="${x.url}" target="_blank" rel="noopener">${x.photo ? `<img src="${x.photo}" alt="${x.route}" loading="lazy" />`:''}<div class="p-scrim"><div class="title">${x.route}</div><div class="meta"><span>${x.date}</span><span class="price-pill">${x.price_label}</span></div></div></a>`).join('');
+    document.getElementById('sjCards').innerHTML = cardHtml(D.sj);
+    document.getElementById('stayCards').innerHTML = cardHtml(D.stays);
+    document.getElementById('flightCards').innerHTML = cardHtml(D.flights);
 
-    const renderDeals = () => {
-      const q = document.getElementById('dealSearch').value.toLowerCase();
-      const cap = Number(document.getElementById('priceCap').value);
-      document.getElementById('priceVal').textContent = cap;
-      const rows = DATA.deals.filter(d => d.price_eur <= cap && JSON.stringify(d).toLowerCase().includes(q));
-      document.querySelector('#dealTable tbody').innerHTML = rows.map(d => `<tr>
-        <td><span class="badge">${d.source}</span></td><td>${d.route}</td><td>${d.date}</td>
-        <td>${d.price ? `${d.price} ${d.currency} (~€${d.price_eur})` : 'See link'}</td>
-        <td><a href="${d.url}" target="_blank" rel="noopener">Book ↗</a></td></tr>`).join('');
+    let scDesc = true;
+    const renderSc = () => {
+      const q = document.getElementById('scSearch').value.toLowerCase();
+      const src = document.getElementById('scSource').value;
+      const ctry = document.getElementById('scCountry').value;
+      const rows = D.scrappy
+        .filter(s => (!src || s.source === src) && (!ctry || s.country === ctry) && JSON.stringify(s).toLowerCase().includes(q))
+        .sort((a, b) => scDesc ? b.heat - a.heat : a.heat - b.heat);
+      document.querySelector('#scTable tbody').innerHTML = rows.map(s => `<tr>
+        <td><strong>${s.heat}°</strong></td>
+        <td><span class="badge ${s.source==='mydealz'?'src-mydealz':'src-promo'}">${s.source}</span></td>
+        <td>${s.flag} ${s.country}</td><td>${s.title}</td><td>${s.price}</td><td>${s.discount}</td>
+        <td><a href="${s.url}" target="_blank" rel="noopener">Deal ↗</a></td></tr>`).join('');
     };
-    document.getElementById('dealSearch').addEventListener('input', renderDeals);
-    document.getElementById('priceCap').addEventListener('input', renderDeals);
-    renderDeals();
-
-    const renderScrappy = () => {
-      const q = document.getElementById('scrappySearch').value.toLowerCase();
-      const rows = DATA.scrappy.filter(s => JSON.stringify(s).toLowerCase().includes(q));
-      document.querySelector('#scrappyTable tbody').innerHTML = rows.map(s => `<tr>
-        <td><span class="badge warn">${s.source}</span></td><td>${s.title}</td><td>${s.price}</td>
-        <td><a href="${s.url}" target="_blank" rel="noopener">Thread ↗</a></td></tr>`).join('');
-    };
-    document.getElementById('scrappySearch').addEventListener('input', renderScrappy);
-    renderScrappy();
-
-    updateProgress();
+    document.getElementById('scSearch').oninput = renderSc;
+    document.getElementById('scSource').onchange = renderSc;
+    document.getElementById('scCountry').onchange = renderSc;
+    document.getElementById('scHeat').onclick = () => { scDesc = !scDesc; renderSc(); };
+    renderSc();
+    updateProg();
   </script>
 </body>
 </html>
