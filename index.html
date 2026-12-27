@@ -236,7 +236,7 @@
 
     <div class="section-divider" id="phd">
       <span class="section-chip">🎓 PhD Finder</span>
-      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+      <div class="nav-pills-group"><button class="nav-pill" type="button" onclick="copyTableCard('phdTable', this)">📋 Copy Table</button><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
     <section class="glass-card">
       <div style="overflow-x:auto"><table id="phdTable"><thead><tr><th>Done</th><th>Institution</th><th>Position</th><th>Country</th><th>Deadline</th><th>Link</th></tr></thead><tbody></tbody></table></div>
@@ -244,7 +244,7 @@
 
     <div class="section-divider" id="arbeit">
       <span class="section-chip">💼 Arbeit Sucher</span>
-      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+      <div class="nav-pills-group"><button class="nav-pill" type="button" onclick="copyTableCard('arbeitTable', this)">📋 Copy Table</button><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
     </div>
     <section class="glass-card">
       <div class="tabs">
@@ -380,6 +380,41 @@
       <td>${p.logo ? `<img class="uni-logo" src="${p.logo}" alt="${p.institution}" />` : `<span class="uni-mono">${p.mono}</span>`}${p.institution}</td>
       <td>${p.title}</td><td>${p.flag} ${p.country}</td><td>${p.deadline}</td>
       <td><a href="${p.url}" target="_blank" rel="noopener">Apply ↗</a></td></tr>`).join('');
+
+    window.copyTableCard = (tableId, btn) => {
+      const tbl = document.getElementById(tableId);
+      if (!tbl) return;
+      const lines = [];
+      tbl.querySelectorAll('tr').forEach(tr => {
+        const cells = Array.from(tr.querySelectorAll('th, td')).slice(1).map(td => {
+          const a = td.querySelector('a');
+          return (a ? a.href : td.innerText).replace(/\s+/g, ' ').trim();
+        });
+        if (cells.length) lines.push(cells.join('\t'));
+      });
+      const text = lines.join('\n');
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = '✓ Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    };
+    const fallbackCopy = (text, cb) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    };
 
     const renderArbeit = (list) => {
       document.querySelector('#arbeitTable tbody').innerHTML = list.map(a => `<tr>
