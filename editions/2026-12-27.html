@@ -7,311 +7,359 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='SF Pro Display,-apple-system,sans-serif' font-weight='800' fill='%2338BDF8'%3EF%3C/text%3E%3C/svg%3E" />
   <title>OpenBot Fleet Digest — 2026-12-27</title>
   <style>
-    :root {
-      --bg: #EAF0F8;
-      --bg-grad: radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.14), transparent 42%),
-                 radial-gradient(circle at 88% 8%, rgba(88, 86, 214, 0.12), transparent 38%),
-                 linear-gradient(180deg, #EAF0F8 0%, #F4F7FC 100%);
-      --surface: rgba(255, 255, 255, 0.70);
-      --surface-strong: rgba(255, 255, 255, 0.90);
-      --border: rgba(255, 255, 255, 0.78);
-      --border-subtle: rgba(15, 23, 42, 0.09);
-      --text: #0F172A;
-      --muted: #475569;
-      --accent: #0071E3;
-      --accent-soft: rgba(0, 113, 227, 0.12);
-      --ok: #15803D;
-      --ok-soft: rgba(21, 128, 61, 0.12);
-      --warn: #B45309;
-      --warn-soft: rgba(180, 83, 9, 0.12);
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-    html[data-theme="dark"] {
-      --bg: #0B1220;
-      --bg-grad: radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.25), transparent 42%),
-                 radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.18), transparent 40%),
-                 linear-gradient(180deg, #0B1220 0%, #101A2E 100%);
-      --surface: rgba(17, 24, 39, 0.68);
-      --surface-strong: rgba(17, 24, 39, 0.88);
-      --border: rgba(255, 255, 255, 0.12);
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --text: #E2E8F0;
-      --muted: #94A3B8;
-      --accent: #3898FF;
-      --accent-soft: rgba(56, 152, 255, 0.18);
-      --ok: #4ADE80;
-      --ok-soft: rgba(74, 222, 128, 0.15);
-      --warn: #FBBF24;
-      --warn-soft: rgba(251, 191, 36, 0.15);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      color: var(--text); background: var(--bg); background-image: var(--bg-grad);
-      background-attachment: fixed; line-height: 1.5;
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
-    .glass {
-      background: var(--surface);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow);
-    }
-    header.masthead {
-      padding: 22px 26px; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 14px; margin-bottom: 18px;
-    }
-    .brand small {
-      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 6px;
-    }
-    .brand h1 { margin: 0; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.02em; }
-    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pill, button.toggle {
-      appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong);
-      color: var(--text); padding: 8px 13px; border-radius: 999px; font-size: 12px;
-      font-weight: 600; cursor: pointer; text-decoration: none;
-    }
-    .pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .kpi { padding: 14px 16px; border-radius: 16px; }
-    .kpi .num { font-size: 24px; font-weight: 700; }
-    .kpi .lbl { font-size: 12px; color: var(--muted); }
-    .section { padding: 20px 22px; margin-bottom: 16px; }
-    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .sec-head h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
-    .sec-nav { display: flex; gap: 6px; align-items: center; }
-    .sec-nav a { font-size: 11px; padding: 4px 9px; border-radius: 999px; background: var(--surface-strong); border: 1px solid var(--border-subtle); color: var(--muted); text-decoration: none; }
-    .badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-    .badge.ok { background: var(--ok-soft); color: var(--ok); }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-    input[type="search"], select {
-      padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border-subtle);
-      background: var(--surface-strong); color: var(--text); font-size: 13px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 9px 7px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); cursor: pointer; user-select: none; }
-    tr:last-child td { border-bottom: none; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-    .checklist label { display: flex; gap: 10px; align-items: center; font-size: 13px; cursor: pointer; padding: 8px 10px; border-radius: 12px; background: var(--surface-strong); border: 1px solid var(--border-subtle); }
-    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .photo-card { overflow: hidden; border-radius: 16px; border: 1px solid var(--border-subtle); background: var(--surface-strong); }
-    .photo-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
-    .photo-card .cap { padding: 8px 10px; font-size: 12px; font-weight: 600; }
-    .index-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; margin-bottom: 16px; }
-    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
-  </style>
+  :root {
+    --bg-base: #EAF0F8;
+    --bg-mesh:
+      radial-gradient(at 6% 4%, rgba(0, 113, 227, 0.28) 0px, transparent 42%),
+      radial-gradient(at 92% 6%, rgba(168, 85, 247, 0.24) 0px, transparent 44%),
+      radial-gradient(at 18% 48%, rgba(16, 185, 129, 0.18) 0px, transparent 46%),
+      radial-gradient(at 84% 58%, rgba(245, 158, 11, 0.16) 0px, transparent 45%),
+      radial-gradient(at 50% 96%, rgba(14, 165, 233, 0.22) 0px, transparent 50%);
+    --glass: rgba(255, 255, 255, 0.44);
+    --glass-strong: rgba(255, 255, 255, 0.65);
+    --glass-alt: rgba(255, 255, 255, 0.34);
+    --glass-border: rgba(255, 255, 255, 0.68);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+    --shadow: 0 12px 40px rgba(15, 23, 42, 0.08), var(--glass-highlight);
+    --text: #111827;
+    --muted: #4B5563;
+    --accent: #0071E3;
+    --accent-soft: rgba(0, 113, 227, 0.13);
+    --good: #16A34A;
+    --good-soft: rgba(22, 163, 74, 0.13);
+    --warn: #D97706;
+    --warn-soft: rgba(217, 119, 6, 0.14);
+    --danger: #DC2626;
+    --danger-soft: rgba(220, 38, 38, 0.14);
+    --divider: rgba(15, 23, 42, 0.10);
+  }
+  :root[data-theme="dark"] {
+    --bg-base: #060911;
+    --bg-mesh:
+      radial-gradient(at 8% 4%, rgba(10, 132, 255, 0.32) 0px, transparent 42%),
+      radial-gradient(at 92% 8%, rgba(168, 85, 247, 0.28) 0px, transparent 44%),
+      radial-gradient(at 20% 52%, rgba(16, 185, 129, 0.18) 0px, transparent 46%),
+      radial-gradient(at 82% 62%, rgba(234, 179, 8, 0.14) 0px, transparent 44%),
+      radial-gradient(at 50% 95%, rgba(56, 189, 248, 0.20) 0px, transparent 50%);
+    --glass: rgba(24, 28, 38, 0.44);
+    --glass-strong: rgba(34, 38, 52, 0.65);
+    --glass-alt: rgba(42, 48, 64, 0.36);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.20), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.50), var(--glass-highlight);
+    --text: #F9FAFB;
+    --muted: #CBD5E1;
+    --accent: #38BDF8;
+    --accent-soft: rgba(56, 189, 248, 0.20);
+    --good: #4ADE80;
+    --good-soft: rgba(74, 222, 128, 0.16);
+    --warn: #FBBF24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --danger: #F87171;
+    --danger-soft: rgba(248, 113, 113, 0.18);
+    --divider: rgba(255, 255, 255, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 20px 24px 68px;
+    background-color: var(--bg-base); background-image: var(--bg-mesh);
+    background-attachment: fixed; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1280px; width: 100%; margin: 0 auto; }
+  .glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(32px) saturate(210%);
+    -webkit-backdrop-filter: blur(32px) saturate(210%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    border-radius: 24px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .brand small { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+  .brand h1 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
+  .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .nav-pill, .theme-toggle {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight); border-radius: 999px; padding: 7px 14px; cursor: pointer;
+    white-space: nowrap; text-decoration: none;
+  }
+  .nav-pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .nav-pill:hover, .theme-toggle:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+  .section-divider { display: flex; align-items: center; gap: 10px; margin: 26px 4px 10px; flex-wrap: wrap; }
+  .section-divider::after { content: ""; flex: 1; height: 1px; background: var(--divider); min-width: 40px; }
+  .section-chip {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+    background: var(--glass-strong); border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight); padding: 6px 14px; border-radius: 999px;
+  }
+  .nav-pills-group { display: inline-flex; gap: 6px; order: 3; }
+  .nav-pills-group .nav-pill { font-size: 10.5px; padding: 4px 10px; color: var(--muted); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { padding: 16px 18px; border-radius: 20px; display: block; color: var(--text); transition: transform .15s ease; }
+  .kpi:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+  .kpi .ico { font-size: 20px; }
+  .kpi .num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
+  .kpi .lbl { font-size: 12px; font-weight: 700; }
+  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .progress-wrap { height: 10px; border-radius: 999px; background: var(--divider); overflow: hidden; margin: 10px 0 14px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #34D399); transition: width .2s ease; }
+  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .checklist label {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
+    background: var(--glass-strong); border: 1px solid var(--glass-border); cursor: pointer; font-size: 13.5px;
+  }
+  .checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .badge.ok { background: var(--good-soft); color: var(--good); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.danger { background: var(--danger-soft); color: var(--danger); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  input[type="search"], select {
+    padding: 8px 12px; border-radius: 12px; border: 1px solid var(--glass-border);
+    background: var(--glass-strong); color: var(--text); font-size: 13px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--divider); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); cursor: pointer; }
+  tr:last-child td { border-bottom: none; }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .photo-card { overflow: hidden; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--glass-strong); }
+  .photo-card img { width: 100%; height: 126px; object-fit: cover; display: block; }
+  .photo-card .cap { padding: 8px 10px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .mail-row { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 8px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+  .unread-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .rem-row { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 8px; }
+  .rem-row.overdue { border-left: 4px solid var(--danger); }
+  .rem-row.today { border-left: 4px solid var(--warn); }
+  .rem-row.flagged { border-left: 4px solid var(--accent); }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
+</style>
 </head>
 <body id="top">
-  <div class="wrap">
-    <header class="masthead glass">
+  <div class="container">
+    <header class="glass-card masthead">
       <div class="brand">
-        <small>OpenBot Fleet Digest</small>
-        <h1>Interactive Routine Dashboard</h1>
-        <p>Edition <strong>2026-12-27</strong> &middot; Live client-side tables, Apple Mail deep links &amp; localStorage checklist</p>
+        <small>OpenBot Fleet Digest · v2</small>
+        <h1>Morning Routine Dashboard</h1>
+        <p>Edition <strong>2026-12-27</strong> · Liquid Glass UI · Two-way synced checkboxes · Local verified thumbnails</p>
       </div>
       <div class="controls">
-        <a class="pill primary" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
-        <a class="pill" href="editions/2026-12-27.html">Archive</a>
-        <button class="toggle" id="themeToggle" type="button">Dark mode</button>
+        <a class="nav-pill primary" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
+        <a class="nav-pill" href="index.html">🗂 Archive</a>
+        <button class="theme-toggle" id="themeToggle" type="button">🌙 Dark</button>
       </div>
     </header>
 
-    <nav class="index-bar glass" id="index">
-      <strong style="font-size:12px;align-self:center;margin-right:4px;">Edition Index:</strong>
-      <a class="pill" href="#exec">Executive Actions</a>
-      <a class="pill" href="#phd">PhD Finder</a>
-      <a class="pill" href="#arbeit">Arbeit Sucher</a>
-      <a class="pill" href="#travel">Travel Deals</a>
-      <a class="pill" href="#mail">Apple Mail</a>
-      <a class="pill" href="#reminders">Reminders &amp; Scrappy</a>
-    </nav>
-
-    <section class="kpis">
-      <div class="kpi glass"><div class="num">4</div><div class="lbl">SJ Train Deals</div></div>
-      <div class="kpi glass"><div class="num">11</div><div class="lbl">Fly4Free Deals</div></div>
-      <div class="kpi glass"><div class="num">3</div><div class="lbl">PhD Calls</div></div>
-      <div class="kpi glass"><div class="num">1</div><div class="lbl">Unread Mail (deep links)</div></div>
-      <div class="kpi glass"><div class="num">2</div><div class="lbl">Open Reminders</div></div>
-      <div class="kpi glass"><div class="num">345</div><div class="lbl">Scrappy Seen Cache</div></div>
+    <section class="kpi-grid" id="index">
+      <a class="glass-card kpi" href="#travel"><div class="ico">🚆</div><div class="num">4</div><div class="lbl">SJ Train Deals</div><div class="sub">From 75 SEK</div></a>
+      <a class="glass-card kpi" href="#travel"><div class="ico">✈️</div><div class="num">11</div><div class="lbl">Fly4Free Deals</div><div class="sub">Europe + Flight RSS</div></a>
+      <a class="glass-card kpi" href="#phd"><div class="ico">🎓</div><div class="num">3</div><div class="lbl">PhD Calls</div><div class="sub">Next: 2027-01-31</div></a>
+      <a class="glass-card kpi" href="#mail"><div class="ico">📬</div><div class="num">1</div><div class="lbl">Unread Mail</div><div class="sub">Apple Mail deep links</div></a>
+      <a class="glass-card kpi" href="#reminders"><div class="ico">✅</div><div class="num">2</div><div class="lbl">Open Reminders</div><div class="sub">Sorted by due date</div></a>
+      <a class="glass-card kpi" href="#scrappy"><div class="ico">🔥</div><div class="num">24</div><div class="lbl">Scrappy Offers</div><div class="sub">345 in seen cache</div></a>
     </section>
 
-    <section class="section glass" id="exec">
-      <div class="sec-head">
-        <h2>Executive Action Summary <span class="badge ok">localStorage persisted</span></h2>
-        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
-      </div>
-      <ul class="checklist" id="checklist"></ul>
+    <div class="section-divider" id="exec">
+      <span class="section-chip">⚡ Executive Action Summary</span>
+      <span class="badge ok" id="progressLabel">0 / 7 completed</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card">
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <ul class="checklist" id="execChecklist"></ul>
     </section>
 
-    <section class="section glass" id="phd">
-      <div class="sec-head">
-        <h2>PhD Finder <span class="badge">3 calls</span></h2>
-        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
-      </div>
+    <div class="section-divider" id="mail">
+      <span class="section-chip">📬 Apple Mail</span>
+      <span class="badge">1 unread</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card" id="mailList"></section>
+
+    <div class="section-divider" id="reminders">
+      <span class="section-chip">⏰ Apple Reminders &amp; Mini Me</span>
+      <span class="badge">2 open</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card" id="remList"></section>
+
+    <div class="section-divider" id="phd">
+      <span class="section-chip">🎓 PhD Finder</span>
+      <span class="badge ok">3 open</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card">
       <div class="toolbar">
         <input type="search" id="phdSearch" placeholder="Search title, institution, country..." />
         <select id="phdStatus"><option value="">All statuses</option><option value="Open">Open</option></select>
       </div>
-      <div style="overflow-x:auto">
-        <table id="phdTable">
-          <thead><tr><th>Position</th><th>Institution</th><th>Country</th><th>Eligibility</th><th id="phdSort">Deadline ↕</th><th>Status</th><th>Next Step</th><th>Link</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <div style="overflow-x:auto"><table id="phdTable"><thead><tr><th>Done</th><th>Position</th><th>Institution</th><th>Country</th><th id="phdSort">Deadline ↕</th><th>Status</th><th>Link</th></tr></thead><tbody></tbody></table></div>
     </section>
 
-    <section class="section glass" id="arbeit">
-      <div class="sec-head">
-        <h2>Arbeit Sucher <span class="badge">1 leads</span></h2>
-        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
-      </div>
+    <div class="section-divider" id="arbeit">
+      <span class="section-chip">💼 Arbeit Sucher</span>
+      <span class="badge">1 lead</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card">
       <div class="toolbar"><input type="search" id="arbeitSearch" placeholder="Search role, org, location..." /></div>
-      <div style="overflow-x:auto">
-        <table id="arbeitTable">
-          <thead><tr><th>Role</th><th>Organization</th><th>Location</th><th>Eligibility / Fit</th><th>Deadline</th><th>Status</th><th>Next Step</th><th>Link</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <div style="overflow-x:auto"><table id="arbeitTable"><thead><tr><th>Done</th><th>Role</th><th>Organization</th><th>Location</th><th>Deadline</th><th>Status</th><th>Link</th></tr></thead><tbody></tbody></table></div>
     </section>
 
-    <section class="section glass" id="travel">
-      <div class="sec-head">
-        <h2>SJ &amp; Travel Deals <span class="badge ok">15 total</span></h2>
-        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
-      </div>
+    <div class="section-divider" id="travel">
+      <span class="section-chip">🚆✈️ SJ &amp; Travel Deals</span>
+      <span class="badge ok">15 deals</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card">
       <div class="photo-grid" id="photoGrid"></div>
       <div class="toolbar">
         <input type="search" id="dealSearch" placeholder="Filter route or city..." />
-        <label style="font-size:13px;">Max Price (€): <strong id="priceVal">600</strong>
-          <input type="range" id="priceCap" min="0" max="600" value="600" step="10" />
-        </label>
+        <label style="font-size:13px;">Max Price (€): <strong id="priceVal">600</strong> <input type="range" id="priceCap" min="0" max="600" value="600" step="10" /></label>
       </div>
-      <div style="overflow-x:auto">
-        <table id="dealTable">
-          <thead><tr><th>Source</th><th>Route / Deal</th><th>Date</th><th>Price</th><th>Booking</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <div style="overflow-x:auto"><table id="dealTable"><thead><tr><th>Source</th><th>Route / Deal</th><th>Date</th><th>Price</th><th>Booking</th></tr></thead><tbody></tbody></table></div>
     </section>
 
-    <section class="section glass" id="mail">
-      <div class="sec-head">
-        <h2>Apple Mail Deep Links <span class="badge">1 unread</span></h2>
-        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
-      </div>
-      <div style="overflow-x:auto">
-        <table id="mailTable">
-          <thead><tr><th>Account</th><th>Summary</th><th>Sender</th><th>Date</th><th>Open</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+    <div class="section-divider" id="scrappy">
+      <span class="section-chip">🔥 Scrappy Deals</span>
+      <span class="badge warn">24 latest / 345 cached</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card">
+      <div class="toolbar"><input type="search" id="scrappySearch" placeholder="Search Scrappy deals (mydealz / promodescuentos)..." /></div>
+      <div style="overflow-x:auto"><table id="scrappyTable"><thead><tr><th>Source</th><th>Deal Title</th><th>Price</th><th>Thread</th></tr></thead><tbody></tbody></table></div>
     </section>
 
-    <section class="section glass" id="reminders">
-      <div class="sec-head">
-        <h2>Reminders &amp; Scrappy Deals <span class="badge">2 open · 345 cached</span></h2>
-        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
-      </div>
-      <div class="toolbar"><input type="search" id="remSearch" placeholder="Search reminders..." /></div>
-      <div style="overflow-x:auto">
-        <table id="remTable">
-          <thead><tr><th>List</th><th>Reminder / Task</th><th>Due</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+    <div class="section-divider" id="ops">
+      <span class="section-chip">⚙️ Rainmaker &amp; OpenBot Usage</span>
+      <div class="nav-pills-group"><a class="nav-pill" href="#index">↑ Index</a><a class="nav-pill" href="#top">↑ Top</a></div>
+    </div>
+    <section class="glass-card">
+      <p style="margin:0 0 8px;"><strong>Rainmaker:</strong> <code>No rainmaker.log alert file found yet.</code></p>
+      <p style="margin:0;"><strong>OpenBot Usage &amp; Model Regeneration:</strong> <span class="badge warn">No rate-limit log found yet</span> — check local FreeLLMAPI router on <code>http://127.0.0.1:31415</code> for live quota/cooldown status.</p>
     </section>
 
     <footer>
-      <a class="pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
-      <p style="margin-top:10px;">OpenBot Fleet Digest &middot; Edition 2026-12-27 &middot; No email sending configured</p>
+      <a class="nav-pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
+      <a class="nav-pill" href="index.html">🗂 Archive</a>
+      <p style="margin-top:10px;">OpenBot Fleet Digest v2 · Edition 2026-12-27 · No email sending</p>
     </footer>
   </div>
 
   <script>
-    const DATA = {"deals": [{"source": "SJ", "route": "Göteborg Central → Trollhättan Central", "city": "Trollhättan", "date": "2026-12-28", "departure": "05:16", "price": 75, "currency": "SEK", "price_eur": 7, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Trollh%C3%A4ttan%20Central/2026-12-28", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Trollh%C3%A4ttan_canal_locks.jpg/640px-Trollh%C3%A4ttan_canal_locks.jpg"}, {"source": "SJ", "route": "Göteborg Central → Skövde Central", "city": "Skövde", "date": "2026-12-28", "departure": "06:30", "price": 138, "currency": "SEK", "price_eur": 12, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Sk%C3%B6vde%20Central/2026-12-28", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Sk%C3%B6vde_kyrka.jpg/640px-Sk%C3%B6vde_kyrka.jpg"}, {"source": "SJ", "route": "Göteborg Central → Örebro Central", "city": "Örebro", "date": "2027-01-17", "departure": "07:29", "price": 185, "currency": "SEK", "price_eur": 16, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/%C3%96rebro%20Central/2027-01-17", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/%C3%96rebro_slott_2012.jpg/640px-%C3%96rebro_slott_2012.jpg"}, {"source": "SJ", "route": "Göteborg Central → Västerås Central", "city": "Västerås", "date": "2027-01-17", "departure": "07:29", "price": 255, "currency": "SEK", "price_eur": 22, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/V%C3%A4ster%C3%A5s%20Central/2027-01-17", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/V%C3%A4ster%C3%A5s_domkyrka.jpg/640px-V%C3%A4ster%C3%A5s_domkyrka.jpg"}, {"source": "Europe", "route": "4 Star Hotel In Athens E62 2", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 62, "currency": "EUR", "price_eur": 62, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-athens-e62-2/", "photo": ""}, {"source": "Europe", "route": "4 Star Hotel In Berlin E54 3 2", "city": "Berlin", "date": "2026-12-27", "departure": "—", "price": 54, "currency": "EUR", "price_eur": 54, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-berlin-e54-3-2/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/640px-Brandenburger_Tor_abends.jpg"}, {"source": "Europe", "route": "4 Star Hotel In Lombok E30", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 30, "currency": "EUR", "price_eur": 30, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-lombok-e30/", "photo": ""}, {"source": "Europe", "route": "4 Star Hotel In Munich E80", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 80, "currency": "EUR", "price_eur": 80, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-munich-e80/", "photo": ""}, {"source": "Europe", "route": "4 Star Hotel In Ubud Bali E30", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 30, "currency": "EUR", "price_eur": 30, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-ubud-bali-e30/", "photo": ""}, {"source": "Europe", "route": "5 Star Movenpick Dubai", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/5-star-movenpick-dubai/", "photo": ""}, {"source": "Europe", "route": "Holiday In Fuerteventura From Katowice E335", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 335, "currency": "EUR", "price_eur": 335, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-fuerteventura-from-katowice-e335/", "photo": ""}, {"source": "Europe", "route": "Holiday In Gran Canaria From Bucharest E427", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 427, "currency": "EUR", "price_eur": 427, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-gran-canaria-from-bucharest-e427/", "photo": ""}, {"source": "Europe", "route": "Holiday In Marsa Alam From Katowice", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-marsa-alam-from-katowice/", "photo": ""}, {"source": "Flight", "route": "Flights From Brussels Munich To Cancun E486", "city": "Cancún", "date": "2026-12-27", "departure": "—", "price": 486, "currency": "EUR", "price_eur": 486, "url": "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-munich-to-cancun-e486/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Cancun_strand_luftbild.jpg/640px-Cancun_strand_luftbild.jpg"}, {"source": "Flight", "route": "Ryanair Leaves Oslos Main Airport And Returns To Where Its Norway Story Began", "city": "Flight", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/ryanair-leaves-oslos-main-airport-and-returns-to-where-its-norway-story-began/", "photo": ""}], "phd": [{"title": "Doctoral Position In Housing Urban Politics And Public Policy", "institution": "Eth Zurich", "country": "Switzerland", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/eth-zurich/2026/doctoral-position-in-housing-urban-politics-and-public-policy/256304"}, {"title": "Phds In Economics History Law And Political And Social Sciences Up To 130 Scholarships Available", "institution": "European University Institute Eui", "country": "Italy", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/european-university-institute-eui/2026/phds-in-economics-history-law-and-political-and-social-sciences-up-to-130-scholarships-available/253653"}, {"title": "Doctoral Scholarship Holder In Tax Law Corporate Law And Human Rights Law To Work On The Wide Ranging Subject Of Taxation In The Age Of Big Tech", "institution": "University Of Antwerp", "country": "Belgium", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/university-of-antwerp/2026/doctoral-scholarship-holder-in-tax-law-corporate-law-and-human-rights-law-to-work-on-the-wide-ranging-subject-of-taxation-in-the-age-of-big-tech/256395"}], "arbeit": [{"role": "R&D Graduate Programme – Bioscience", "org": "AstraZeneca (via Indeed Mail)", "location": "Gothenburg / Sweden", "fit": "Check eligibility", "deadline": "2027-02-15", "status": "New lead", "next_step": "Review email match", "url": "https://se.indeed.com/"}], "mail": [{"account": "Uni-Konstanz", "subject": "Make the most of Klarna Everywhere", "sender": "Klarna <noreply@hello.klarna.com>", "date": "Sunday, December 27, 2026 at 15:51:46", "message_id": "6F.53.28850.DF5213B6@i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost", "url": "message://%3C6F.53.28850.DF5213B6%40i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost%3E", "summary": "Make the most of Klarna Everywhere"}], "reminders": [{"list": "Mini Me Inbox", "title": "**2026-12-16** — Review Konstanz/Gothenburg semester dates", "due": "Open"}, {"list": "Mini Me Inbox", "title": "**2026-12-16** — Test Skyler flight alerts", "due": "Open"}], "checklist": [{"id": "mail", "label": "Triage 1 unread email(s) via message:// deep links"}, {"id": "rem", "label": "Check 2 open reminder / inbox item(s)"}, {"id": "phd", "label": "Review 3 PhD call(s) (ETH, EUI, Antwerp)"}, {"id": "jobs", "label": "Verify 1 Arbeit Sucher lead(s)"}, {"id": "travel", "label": "Compare 4 SJ & 11 Fly4Free deals under your price cap"}], "edition": "2026-12-27"};
-    const btn = document.getElementById('themeToggle');
+    const DATA = {"deals": [{"id": "sj-trollhättan-2026-12-28", "source": "SJ", "route": "Göteborg Central → Trollhättan Central", "city": "Trollhättan", "date": "2026-12-28", "departure": "05:16", "price": 75, "currency": "SEK", "price_eur": 7, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Trollh%C3%A4ttan%20Central/2026-12-28", "photo": "../assets/img/trollhattan.jpg"}, {"id": "sj-skövde-2026-12-28", "source": "SJ", "route": "Göteborg Central → Skövde Central", "city": "Skövde", "date": "2026-12-28", "departure": "06:30", "price": 138, "currency": "SEK", "price_eur": 12, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Sk%C3%B6vde%20Central/2026-12-28", "photo": "../assets/img/skovde.jpg"}, {"id": "sj-örebro-2027-01-17", "source": "SJ", "route": "Göteborg Central → Örebro Central", "city": "Örebro", "date": "2027-01-17", "departure": "07:29", "price": 185, "currency": "SEK", "price_eur": 16, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/%C3%96rebro%20Central/2027-01-17", "photo": "../assets/img/orebro.jpg"}, {"id": "sj-västerås-2027-01-17", "source": "SJ", "route": "Göteborg Central → Västerås Central", "city": "Västerås", "date": "2027-01-17", "departure": "07:29", "price": 255, "currency": "SEK", "price_eur": 22, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/V%C3%A4ster%C3%A5s%20Central/2027-01-17", "photo": "../assets/img/vasteras.jpg"}, {"id": "f4f-europe-0", "source": "Europe", "route": "4 Star Hotel In Athens E62 2", "city": "Athens", "date": "2026-12-27", "departure": "—", "price": 62, "currency": "EUR", "price_eur": 62, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-athens-e62-2/", "photo": "../assets/img/athens.jpg"}, {"id": "f4f-europe-1", "source": "Europe", "route": "4 Star Hotel In Berlin E54 3 2", "city": "Berlin", "date": "2026-12-27", "departure": "—", "price": 54, "currency": "EUR", "price_eur": 54, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-berlin-e54-3-2/", "photo": "../assets/img/berlin.jpg"}, {"id": "f4f-europe-2", "source": "Europe", "route": "4 Star Hotel In Lombok E30", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 30, "currency": "EUR", "price_eur": 30, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-lombok-e30/", "photo": ""}, {"id": "f4f-europe-3", "source": "Europe", "route": "4 Star Hotel In Munich E80", "city": "Munich", "date": "2026-12-27", "departure": "—", "price": 80, "currency": "EUR", "price_eur": 80, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-munich-e80/", "photo": "../assets/img/munich.jpg"}, {"id": "f4f-europe-4", "source": "Europe", "route": "4 Star Hotel In Ubud Bali E30", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 30, "currency": "EUR", "price_eur": 30, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-ubud-bali-e30/", "photo": ""}, {"id": "f4f-europe-5", "source": "Europe", "route": "5 Star Movenpick Dubai", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/5-star-movenpick-dubai/", "photo": ""}, {"id": "f4f-europe-6", "source": "Europe", "route": "Holiday In Fuerteventura From Katowice E335", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 335, "currency": "EUR", "price_eur": 335, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-fuerteventura-from-katowice-e335/", "photo": ""}, {"id": "f4f-europe-7", "source": "Europe", "route": "Holiday In Gran Canaria From Bucharest E427", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 427, "currency": "EUR", "price_eur": 427, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-gran-canaria-from-bucharest-e427/", "photo": ""}, {"id": "f4f-europe-8", "source": "Europe", "route": "Holiday In Marsa Alam From Katowice", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-marsa-alam-from-katowice/", "photo": ""}, {"id": "f4f-flight-0", "source": "Flight", "route": "Flights From Brussels Munich To Cancun E486", "city": "Munich", "date": "2026-12-27", "departure": "—", "price": 486, "currency": "EUR", "price_eur": 486, "url": "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-munich-to-cancun-e486/", "photo": "../assets/img/munich.jpg"}, {"id": "f4f-flight-1", "source": "Flight", "route": "Ryanair Leaves Oslos Main Airport And Returns To Where Its Norway Story Began", "city": "Flight", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/ryanair-leaves-oslos-main-airport-and-returns-to-where-its-norway-story-began/", "photo": ""}], "scrappy": [{"title": "Xbox Store Lego Starwars The Saga Skywalker Deluxe Edition", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/xbox-store-lego-starwars-the-saga-skywalker-deluxe-edition-1221356"}, {"title": "Walmart Iphone 15 Pro Max 256 Esim Reacondicionado", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/walmart-iphone-15-pro-max-256-esim-reacondicionado-1221239"}, {"title": "Walmart Control Ps5 Starlight Blue", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/walmart-control-ps5-starlight-blue-1221477"}, {"title": "Wafflera Cuisinart", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/wafflera-cuisinart-1221185"}, {"title": "Vuelo Redondo Los Cabos Milan", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/vuelo-redondo-los-cabos-milan-1200545"}, {"title": "Uno Minecraft Mattel Games", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/uno-minecraft-mattel-games-1220982"}, {"title": "The Outlast Trials Para Ns2", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/the-outlast-trials-para-ns2-1221475"}, {"title": "The Castle Kafka Everymans Library", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/the-castle-kafka-everymans-library-1221241"}, {"title": "Tenis Urbanos Ducati Price Shoes", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/tenis-urbanos-ducati-price-shoes-1221250"}, {"title": "System Of A Down Hypnotize Vinyl 90 Dias Gratis Amazon Music", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/system-of-a-down-hypnotize-vinyl-90-dias-gratis-amazon-music-1220963"}, {"title": "Stellar Blade Ps5 En Game Planet", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/stellar-blade-ps5-en-game-planet-1221033"}, {"title": "Steam Pragmata", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/steam-pragmata-1221218"}, {"title": "Steam Elden Ring 35 Descuento", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/steam-elden-ring-35-descuento-1221061"}, {"title": "Steam Cyberpunk 2077", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/steam-cyberpunk-2077-1221216"}, {"title": "Soriana Reynosa Six Pack Denninghoffs 330 Ml", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/soriana-reynosa-six-pack-denninghoffs-330-ml-1221173"}, {"title": "Simplehuman Escurridor De Platos Acero Inoxidable Base De Plastico", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/simplehuman-escurridor-de-platos-acero-inoxidable-base-de-plastico-1220833"}, {"title": "Royal Dutch 250Ml", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/royal-dutch-250ml-1220999"}, {"title": "Rompecabezas Demon Slayer Coleccionable Premium 1000 Piezas Novelty Corp", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/rompecabezas-demon-slayer-coleccionable-premium-1000-piezas-novelty-corp-1221293"}, {"title": "Resonance A Plague Tale Legacy Ps5 En Game Planet", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/resonance-a-plague-tale-legacy-ps5-en-game-planet-1221035"}, {"title": "Refrigerador Hisense 16 Pies", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/refrigerador-hisense-16-pies-1221058"}, {"title": "Rastrillo Gillette Audi Revolut F1 Team Para Rasurar 1 Mango 3 Cartuchos", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/rastrillo-gillette-audi-revolut-f1-team-para-rasurar-1-mango-3-cartuchos-1221537"}, {"title": "Rappi Chedraui Chivas Regal Absolut", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/rappi-chedraui-chivas-regal-absolut-1220962"}, {"title": "Prince Of Persia The Lost Crown Complete Edition", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/prince-of-persia-the-lost-crown-complete-edition-1221238"}, {"title": "Power Bank Zuszox De 100000Mah Con Carga Rapida 180W Y Cables Integrados", "price": "Deal", "source": "promodescuentos", "url": "https://www.promodescuentos.com/ofertas/power-bank-zuszox-de-100000mah-con-carga-rapida-180w-y-cables-integrados-1221530"}], "phd": [{"id": "phd-0", "title": "Doctoral Position In Housing Urban Politics And Public Policy", "institution": "Eth Zurich", "country": "Switzerland", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/eth-zurich/2026/doctoral-position-in-housing-urban-politics-and-public-policy/256304"}, {"id": "phd-1", "title": "Phds In Economics History Law And Political And Social Sciences Up To 130 Scholarships Available", "institution": "European University Institute Eui", "country": "Italy", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/european-university-institute-eui/2026/phds-in-economics-history-law-and-political-and-social-sciences-up-to-130-scholarships-available/253653"}, {"id": "phd-2", "title": "Doctoral Scholarship Holder In Tax Law Corporate Law And Human Rights Law To Work On The Wide Ranging Subject Of Taxation In The Age Of Big Tech", "institution": "University Of Antwerp", "country": "Belgium", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/university-of-antwerp/2026/doctoral-scholarship-holder-in-tax-law-corporate-law-and-human-rights-law-to-work-on-the-wide-ranging-subject-of-taxation-in-the-age-of-big-tech/256395"}], "arbeit": [{"id": "job-0", "role": "R&D Graduate Programme – Bioscience", "org": "AstraZeneca (via Indeed Mail)", "location": "Gothenburg / Sweden", "fit": "Check eligibility", "deadline": "2027-02-15", "status": "New lead", "next_step": "Review email match", "url": "https://se.indeed.com/"}], "mail": [{"account": "Uni-Konstanz", "subject": "Make the most of Klarna Everywhere", "sender": "Klarna <noreply@hello.klarna.com>", "date": "Sunday, December 27, 2026 at 15:51:46", "message_id": "6F.53.28850.DF5213B6@i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost", "url": "message://%3C6F.53.28850.DF5213B6%40i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost%3E", "summary": "Make the most of Klarna Everywhere", "id": "mail-0", "initials": "KN"}], "reminders": [{"id": "rem-0", "list": "Mini Me Inbox", "title": "**2026-12-16** — Review Konstanz/Gothenburg semester dates", "due": "", "priority": 0, "flagged": false}, {"id": "rem-1", "list": "Mini Me Inbox", "title": "**2026-12-16** — Test Skyler flight alerts", "due": "", "priority": 0, "flagged": false}], "tasks": [{"id": "mail-0", "label": "Mail: Make the most of Klarna Everywhere"}, {"id": "rem-0", "label": "Reminder: **2026-12-16** — Review Konstanz/Gothenburg semester dates"}, {"id": "rem-1", "label": "Reminder: **2026-12-16** — Test Skyler flight alerts"}, {"id": "phd-0", "label": "PhD: Eth Zurich — Doctoral Position In Housing Urban Politics A"}, {"id": "phd-1", "label": "PhD: European University Institute Eui — Phds In Economics History Law And Political A"}, {"id": "phd-2", "label": "PhD: University Of Antwerp — Doctoral Scholarship Holder In Tax Law Corpor"}, {"id": "job-0", "label": "Job: R&D Graduate Programme – Bioscience"}], "edition": "2026-12-27"};
     const root = document.documentElement;
+    const tBtn = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('fleet-digest-theme');
     if (savedTheme === 'dark' || savedTheme === 'light') {
       root.setAttribute('data-theme', savedTheme);
-      btn.textContent = savedTheme === 'dark' ? 'Light mode' : 'Dark mode';
+      tBtn.textContent = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
-    btn.addEventListener('click', () => {
+    tBtn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       localStorage.setItem('fleet-digest-theme', next);
-      btn.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+      tBtn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
     });
 
-    const daysLeft = (d) => {
-      const diff = Math.ceil((new Date(d) - new Date()) / 86400000);
-      return Number.isNaN(diff) ? d : `${d} (${diff}d left)`;
+    const ckKey = 'fleet-digest-v2-tasks-' + DATA.edition;
+    const state = JSON.parse(localStorage.getItem(ckKey) || '{}');
+    const updateProgress = () => {
+      const done = DATA.tasks.filter(t => !!state[t.id]).length;
+      const pct = DATA.tasks.length ? Math.round((done / DATA.tasks.length) * 100) : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `${done} / ${DATA.tasks.length} completed`;
     };
-
-    const ckKey = 'fleet-digest-checklist-' + DATA.edition;
-    const ckState = JSON.parse(localStorage.getItem(ckKey) || '{}');
-    const ckEl = document.getElementById('checklist');
-    DATA.checklist.forEach(item => {
-      const li = document.createElement('li');
-      const checked = ckState[item.id] ? 'checked' : '';
-      li.innerHTML = `<label><input type="checkbox" data-id="${item.id}" ${checked} /> <span>${item.label}</span></label>`;
-      ckEl.appendChild(li);
-    });
-    ckEl.addEventListener('change', (e) => {
-      if (e.target.dataset.id) {
-        ckState[e.target.dataset.id] = e.target.checked;
-        localStorage.setItem(ckKey, JSON.stringify(ckState));
+    const syncTask = (id, checked) => {
+      state[id] = checked;
+      localStorage.setItem(ckKey, JSON.stringify(state));
+      document.querySelectorAll(`input[data-task-id="${id}"]`).forEach(el => { el.checked = checked; });
+      updateProgress();
+    };
+    document.addEventListener('change', e => {
+      if (e.target && e.target.dataset && e.target.dataset.taskId) {
+        syncTask(e.target.dataset.taskId, e.target.checked);
       }
     });
 
-    let phdAsc = true;
+    document.getElementById('execChecklist').innerHTML = DATA.tasks.map(t =>
+      `<li><label><input type="checkbox" data-task-id="${t.id}" ${state[t.id] ? 'checked' : ''} /><span>${t.label}</span></label></li>`
+    ).join('');
+
+    document.getElementById('mailList').innerHTML = DATA.mail.length
+      ? DATA.mail.map(m => `<div class="mail-row">
+          <input type="checkbox" data-task-id="${m.id}" ${state[m.id] ? 'checked' : ''} />
+          <div class="avatar">${m.initials}</div>
+          <div class="unread-dot"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:13.5px;">${m.summary}</div>
+            <div style="font-size:12px;color:var(--muted);">${m.account} · ${m.sender} · ${m.date}</div>
+          </div>
+          ${m.url ? `<a class="nav-pill" href="${m.url}">Open in Mail</a>` : ''}
+        </div>`).join('')
+      : '<p>No unread messages.</p>';
+
+    document.getElementById('remList').innerHTML = DATA.reminders.length
+      ? DATA.reminders.map(r => {
+          const cls = r.flagged ? 'flagged' : (r.due ? 'today' : '');
+          const badge = r.flagged ? '<span class="badge danger">🚩 Flagged</span>' : (r.due ? `<span class="badge warn">⏰ ${r.due}</span>` : '<span class="badge">Undated</span>');
+          return `<div class="rem-row ${cls}">
+            <input type="checkbox" data-task-id="${r.id}" ${state[r.id] ? 'checked' : ''} />
+            <div style="flex:1;"><strong style="font-size:13.5px;">${r.title}</strong><div style="font-size:12px;color:var(--muted);">${r.list}</div></div>
+            ${badge}
+          </div>`;
+        }).join('')
+      : '<p>No open reminders.</p>';
+
     const renderPhd = () => {
       const q = document.getElementById('phdSearch').value.toLowerCase();
       const st = document.getElementById('phdStatus').value;
-      const rows = DATA.phd
-        .filter(r => (!st || r.status === st) && JSON.stringify(r).toLowerCase().includes(q))
-        .sort((a, b) => phdAsc ? a.deadline.localeCompare(b.deadline) : b.deadline.localeCompare(a.deadline));
-      document.querySelector('#phdTable tbody').innerHTML = rows.map(r => `
-        <tr><td>${r.title}</td><td>${r.institution}</td><td>${r.country}</td><td>${r.eligibility}</td>
-        <td>${daysLeft(r.deadline)}</td><td><span class="badge ok">${r.status}</span></td><td>${r.next_step}</td>
+      const rows = DATA.phd.filter(r => (!st || r.status === st) && JSON.stringify(r).toLowerCase().includes(q));
+      document.querySelector('#phdTable tbody').innerHTML = rows.map(r => `<tr>
+        <td><input type="checkbox" data-task-id="${r.id}" ${state[r.id] ? 'checked' : ''} /></td>
+        <td>${r.title}</td><td>${r.institution}</td><td>${r.country}</td>
+        <td>${r.deadline}</td><td><span class="badge ok">${r.status}</span></td>
         <td><a href="${r.url}" target="_blank" rel="noopener">Apply ↗</a></td></tr>`).join('');
     };
     document.getElementById('phdSearch').addEventListener('input', renderPhd);
     document.getElementById('phdStatus').addEventListener('change', renderPhd);
-    document.getElementById('phdSort').addEventListener('click', () => { phdAsc = !phdAsc; renderPhd(); });
     renderPhd();
 
     const renderArbeit = () => {
       const q = document.getElementById('arbeitSearch').value.toLowerCase();
       const rows = DATA.arbeit.filter(r => JSON.stringify(r).toLowerCase().includes(q));
-      document.querySelector('#arbeitTable tbody').innerHTML = rows.map(r => `
-        <tr><td>${r.role}</td><td>${r.org}</td><td>${r.location}</td><td>${r.fit}</td>
-        <td>${daysLeft(r.deadline)}</td><td><span class="badge">${r.status}</span></td><td>${r.next_step}</td>
+      document.querySelector('#arbeitTable tbody').innerHTML = rows.map(r => `<tr>
+        <td><input type="checkbox" data-task-id="${r.id}" ${state[r.id] ? 'checked' : ''} /></td>
+        <td>${r.role}</td><td>${r.org}</td><td>${r.location}</td>
+        <td>${r.deadline}</td><td><span class="badge">${r.status}</span></td>
         <td><a href="${r.url}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join('');
     };
     document.getElementById('arbeitSearch').addEventListener('input', renderArbeit);
     renderArbeit();
 
-    const seenPhotos = new Set();
-    const photoHtml = DATA.deals.filter(d => d.photo && !seenPhotos.has(d.city) && seenPhotos.add(d.city))
-      .map(d => `<div class="photo-card"><img src="${d.photo}" alt="${d.city}" loading="lazy" /><div class="cap">${d.city} · from €${d.price_eur || '—'}</div></div>`).join('');
-    document.getElementById('photoGrid').innerHTML = photoHtml;
+    const seenP = new Set();
+    document.getElementById('photoGrid').innerHTML = DATA.deals
+      .filter(d => d.photo && !seenP.has(d.city) && seenP.add(d.city))
+      .map(d => `<div class="photo-card"><img src="${d.photo}" alt="${d.city}" loading="lazy" /><div class="cap"><span>${d.city}</span><span class="badge">€${d.price_eur || '—'}</span></div></div>`).join('');
 
     const renderDeals = () => {
       const q = document.getElementById('dealSearch').value.toLowerCase();
       const cap = Number(document.getElementById('priceCap').value);
       document.getElementById('priceVal').textContent = cap;
-      const rows = DATA.deals.filter(d => (d.price_eur <= cap) && JSON.stringify(d).toLowerCase().includes(q));
-      document.querySelector('#dealTable tbody').innerHTML = rows.map(d => `
-        <tr><td><span class="badge">${d.source}</span></td><td>${d.route}</td><td>${d.date}</td>
+      const rows = DATA.deals.filter(d => d.price_eur <= cap && JSON.stringify(d).toLowerCase().includes(q));
+      document.querySelector('#dealTable tbody').innerHTML = rows.map(d => `<tr>
+        <td><span class="badge">${d.source}</span></td><td>${d.route}</td><td>${d.date}</td>
         <td>${d.price ? `${d.price} ${d.currency} (~€${d.price_eur})` : 'See link'}</td>
         <td><a href="${d.url}" target="_blank" rel="noopener">Book ↗</a></td></tr>`).join('');
     };
@@ -319,20 +367,17 @@
     document.getElementById('priceCap').addEventListener('input', renderDeals);
     renderDeals();
 
-    document.querySelector('#mailTable tbody').innerHTML = DATA.mail.length
-      ? DATA.mail.map(m => `<tr><td>${m.account}</td><td>${m.summary}</td><td>${m.sender}</td><td>${m.date}</td>
-        <td>${m.url ? `<a href="${m.url}">Open in Mail</a>` : '—'}</td></tr>`).join('')
-      : '<tr><td colspan="5">No unread messages found.</td></tr>';
-
-    const renderRem = () => {
-      const q = document.getElementById('remSearch').value.toLowerCase();
-      const rows = DATA.reminders.filter(r => JSON.stringify(r).toLowerCase().includes(q));
-      document.querySelector('#remTable tbody').innerHTML = rows.length
-        ? rows.map(r => `<tr><td><span class="badge">${r.list}</span></td><td>${r.title}</td><td>${r.due}</td></tr>`).join('')
-        : '<tr><td colspan="3">No open reminders.</td></tr>';
+    const renderScrappy = () => {
+      const q = document.getElementById('scrappySearch').value.toLowerCase();
+      const rows = DATA.scrappy.filter(s => JSON.stringify(s).toLowerCase().includes(q));
+      document.querySelector('#scrappyTable tbody').innerHTML = rows.map(s => `<tr>
+        <td><span class="badge warn">${s.source}</span></td><td>${s.title}</td><td>${s.price}</td>
+        <td><a href="${s.url}" target="_blank" rel="noopener">Thread ↗</a></td></tr>`).join('');
     };
-    document.getElementById('remSearch').addEventListener('input', renderRem);
-    renderRem();
+    document.getElementById('scrappySearch').addEventListener('input', renderScrappy);
+    renderScrappy();
+
+    updateProgress();
   </script>
 </body>
 </html>

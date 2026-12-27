@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='SF Pro Display,-apple-system,sans-serif' font-weight='800' fill='%2338BDF8'%3EF%3C/text%3E%3C/svg%3E" />
+  <title>Fleet Digest — Edition Archive</title>
+  <style>
+  :root {
+    --bg-base: #EAF0F8;
+    --bg-mesh:
+      radial-gradient(at 6% 4%, rgba(0, 113, 227, 0.28) 0px, transparent 42%),
+      radial-gradient(at 92% 6%, rgba(168, 85, 247, 0.24) 0px, transparent 44%),
+      radial-gradient(at 18% 48%, rgba(16, 185, 129, 0.18) 0px, transparent 46%),
+      radial-gradient(at 84% 58%, rgba(245, 158, 11, 0.16) 0px, transparent 45%),
+      radial-gradient(at 50% 96%, rgba(14, 165, 233, 0.22) 0px, transparent 50%);
+    --glass: rgba(255, 255, 255, 0.44);
+    --glass-strong: rgba(255, 255, 255, 0.65);
+    --glass-alt: rgba(255, 255, 255, 0.34);
+    --glass-border: rgba(255, 255, 255, 0.68);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+    --shadow: 0 12px 40px rgba(15, 23, 42, 0.08), var(--glass-highlight);
+    --text: #111827;
+    --muted: #4B5563;
+    --accent: #0071E3;
+    --accent-soft: rgba(0, 113, 227, 0.13);
+    --good: #16A34A;
+    --good-soft: rgba(22, 163, 74, 0.13);
+    --warn: #D97706;
+    --warn-soft: rgba(217, 119, 6, 0.14);
+    --danger: #DC2626;
+    --danger-soft: rgba(220, 38, 38, 0.14);
+    --divider: rgba(15, 23, 42, 0.10);
+  }
+  :root[data-theme="dark"] {
+    --bg-base: #060911;
+    --bg-mesh:
+      radial-gradient(at 8% 4%, rgba(10, 132, 255, 0.32) 0px, transparent 42%),
+      radial-gradient(at 92% 8%, rgba(168, 85, 247, 0.28) 0px, transparent 44%),
+      radial-gradient(at 20% 52%, rgba(16, 185, 129, 0.18) 0px, transparent 46%),
+      radial-gradient(at 82% 62%, rgba(234, 179, 8, 0.14) 0px, transparent 44%),
+      radial-gradient(at 50% 95%, rgba(56, 189, 248, 0.20) 0px, transparent 50%);
+    --glass: rgba(24, 28, 38, 0.44);
+    --glass-strong: rgba(34, 38, 52, 0.65);
+    --glass-alt: rgba(42, 48, 64, 0.36);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.20), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.50), var(--glass-highlight);
+    --text: #F9FAFB;
+    --muted: #CBD5E1;
+    --accent: #38BDF8;
+    --accent-soft: rgba(56, 189, 248, 0.20);
+    --good: #4ADE80;
+    --good-soft: rgba(74, 222, 128, 0.16);
+    --warn: #FBBF24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --danger: #F87171;
+    --danger-soft: rgba(248, 113, 113, 0.18);
+    --divider: rgba(255, 255, 255, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 20px 24px 68px;
+    background-color: var(--bg-base); background-image: var(--bg-mesh);
+    background-attachment: fixed; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1280px; width: 100%; margin: 0 auto; }
+  .glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(32px) saturate(210%);
+    -webkit-backdrop-filter: blur(32px) saturate(210%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    border-radius: 24px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .brand small { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+  .brand h1 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
+  .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .nav-pill, .theme-toggle {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight); border-radius: 999px; padding: 7px 14px; cursor: pointer;
+    white-space: nowrap; text-decoration: none;
+  }
+  .nav-pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .nav-pill:hover, .theme-toggle:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+  .section-divider { display: flex; align-items: center; gap: 10px; margin: 26px 4px 10px; flex-wrap: wrap; }
+  .section-divider::after { content: ""; flex: 1; height: 1px; background: var(--divider); min-width: 40px; }
+  .section-chip {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+    background: var(--glass-strong); border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight); padding: 6px 14px; border-radius: 999px;
+  }
+  .nav-pills-group { display: inline-flex; gap: 6px; order: 3; }
+  .nav-pills-group .nav-pill { font-size: 10.5px; padding: 4px 10px; color: var(--muted); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { padding: 16px 18px; border-radius: 20px; display: block; color: var(--text); transition: transform .15s ease; }
+  .kpi:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+  .kpi .ico { font-size: 20px; }
+  .kpi .num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
+  .kpi .lbl { font-size: 12px; font-weight: 700; }
+  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .progress-wrap { height: 10px; border-radius: 999px; background: var(--divider); overflow: hidden; margin: 10px 0 14px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #34D399); transition: width .2s ease; }
+  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .checklist label {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
+    background: var(--glass-strong); border: 1px solid var(--glass-border); cursor: pointer; font-size: 13.5px;
+  }
+  .checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .badge.ok { background: var(--good-soft); color: var(--good); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.danger { background: var(--danger-soft); color: var(--danger); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  input[type="search"], select {
+    padding: 8px 12px; border-radius: 12px; border: 1px solid var(--glass-border);
+    background: var(--glass-strong); color: var(--text); font-size: 13px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--divider); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); cursor: pointer; }
+  tr:last-child td { border-bottom: none; }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .photo-card { overflow: hidden; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--glass-strong); }
+  .photo-card img { width: 100%; height: 126px; object-fit: cover; display: block; }
+  .photo-card .cap { padding: 8px 10px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .mail-row { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 8px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+  .unread-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .rem-row { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 8px; }
+  .rem-row.overdue { border-left: 4px solid var(--danger); }
+  .rem-row.today { border-left: 4px solid var(--warn); }
+  .rem-row.flagged { border-left: 4px solid var(--accent); }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="glass-card masthead">
+      <div class="brand">
+        <small>OpenBot Fleet Digest</small>
+        <h1>Edition Archive</h1>
+        <p>1 saved snapshot(s)</p>
+      </div>
+      <div class="controls">
+        <a class="nav-pill primary" href="../index.html">← Latest Edition</a>
+        <a class="nav-pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
+      </div>
+    </header>
+    <section class="glass-card"><div class="rem-row"><strong style="flex:1;">2026-12-27</strong><a class="nav-pill" href="2026-12-27.html">Open Edition →</a></div></section>
+  </div>
+</body>
+</html>
