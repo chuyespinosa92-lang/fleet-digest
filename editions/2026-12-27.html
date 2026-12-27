@@ -10,10 +10,10 @@
       --bg-grad: radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.14), transparent 42%),
                  radial-gradient(circle at 88% 8%, rgba(88, 86, 214, 0.12), transparent 38%),
                  linear-gradient(180deg, #EAF0F8 0%, #F4F7FC 100%);
-      --surface: rgba(255, 255, 255, 0.68);
-      --surface-strong: rgba(255, 255, 255, 0.86);
-      --border: rgba(255, 255, 255, 0.72);
-      --border-subtle: rgba(15, 23, 42, 0.08);
+      --surface: rgba(255, 255, 255, 0.70);
+      --surface-strong: rgba(255, 255, 255, 0.90);
+      --border: rgba(255, 255, 255, 0.78);
+      --border-subtle: rgba(15, 23, 42, 0.09);
       --text: #0F172A;
       --muted: #475569;
       --accent: #0071E3;
@@ -22,17 +22,17 @@
       --ok-soft: rgba(21, 128, 61, 0.12);
       --warn: #B45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     html[data-theme="dark"] {
       --bg: #0B1220;
       --bg-grad: radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.25), transparent 42%),
                  radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.18), transparent 40%),
                  linear-gradient(180deg, #0B1220 0%, #101A2E 100%);
-      --surface: rgba(17, 24, 39, 0.64);
-      --surface-strong: rgba(17, 24, 39, 0.82);
+      --surface: rgba(17, 24, 39, 0.68);
+      --surface-strong: rgba(17, 24, 39, 0.88);
       --border: rgba(255, 255, 255, 0.12);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.09);
       --text: #E2E8F0;
       --muted: #94A3B8;
       --accent: #3898FF;
@@ -45,287 +45,292 @@
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      background-image: var(--bg-grad);
-      background-attachment: fixed;
-      line-height: 1.5;
+      color: var(--text); background: var(--bg); background-image: var(--bg-grad);
+      background-attachment: fixed; line-height: 1.5;
     }
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
     .glass {
       background: var(--surface);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow);
     }
     header.masthead {
-      padding: 24px 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
+      padding: 22px 26px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px; margin-bottom: 18px;
     }
     .brand small {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 6px;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: clamp(24px, 3.2vw, 34px);
-      letter-spacing: -0.02em;
+    .brand h1 { margin: 0; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.02em; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill, button.toggle {
+      appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong);
+      color: var(--text); padding: 8px 13px; border-radius: 999px; font-size: 12px;
+      font-weight: 600; cursor: pointer; text-decoration: none;
     }
-    .brand p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    button.toggle, a.pill {
-      appearance: none;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-strong);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    button.toggle:hover, a.pill:hover { transform: translateY(-1px); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .card {
-      padding: 20px 22px;
-      grid-column: span 6;
-    }
-    .card.wide { grid-column: span 12; }
-    @media (max-width: 820px) {
-      .card { grid-column: span 12; }
-    }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      white-space: nowrap;
-    }
+    .pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi { padding: 14px 16px; border-radius: 16px; }
+    .kpi .num { font-size: 24px; font-weight: 700; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+    .section { padding: 20px 22px; margin-bottom: 16px; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .sec-head h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .sec-nav { display: flex; gap: 6px; align-items: center; }
+    .sec-nav a { font-size: 11px; padding: 4px 9px; border-radius: 999px; background: var(--surface-strong); border: 1px solid var(--border-subtle); color: var(--muted); text-decoration: none; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .badge.ok { background: var(--ok-soft); color: var(--ok); }
-    .badge.warn { background: var(--warn-soft); color: var(--warn); }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    input[type="search"], select {
+      padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border-subtle);
+      background: var(--surface-strong); color: var(--text); font-size: 13px;
     }
-    th, td {
-      text-align: left;
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--border-subtle);
-      vertical-align: top;
-    }
-    th {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 7px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); cursor: pointer; user-select: none; }
     tr:last-child td { border-bottom: none; }
-    ul.clean {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13px;
-    }
-    ul.clean li { margin: 6px 0; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .kpi {
-      padding: 14px 16px;
-      border-radius: 16px;
-    }
-    .kpi .num {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .kpi .lbl {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    footer {
-      margin-top: 26px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .checklist label { display: flex; gap: 10px; align-items: center; font-size: 13px; cursor: pointer; padding: 8px 10px; border-radius: 12px; background: var(--surface-strong); border: 1px solid var(--border-subtle); }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .photo-card { overflow: hidden; border-radius: 16px; border: 1px solid var(--border-subtle); background: var(--surface-strong); }
+    .photo-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+    .photo-card .cap { padding: 8px 10px; font-size: 12px; font-weight: 600; }
+    .index-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; margin-bottom: 16px; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
   </style>
 </head>
-<body>
+<body id="top">
   <div class="wrap">
     <header class="masthead glass">
       <div class="brand">
         <small>OpenBot Fleet Digest</small>
-        <h1>Morning Routine Dashboard</h1>
-        <p>Edition <strong>2026-12-27</strong> &middot; Consolidated local routine caches (no email sending)</p>
+        <h1>Interactive Routine Dashboard</h1>
+        <p>Edition <strong>2026-12-27</strong> &middot; Live client-side tables, Apple Mail deep links &amp; localStorage checklist</p>
       </div>
       <div class="controls">
-        <a class="pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">Daily Bugle ↗</a>
-        <a class="pill" href="editions/2026-12-27.html">Edition Index</a>
+        <a class="pill primary" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
+        <a class="pill" href="editions/2026-12-27.html">Archive</a>
         <button class="toggle" id="themeToggle" type="button">Dark mode</button>
       </div>
     </header>
 
+    <nav class="index-bar glass" id="index">
+      <strong style="font-size:12px;align-self:center;margin-right:4px;">Edition Index:</strong>
+      <a class="pill" href="#exec">Executive Actions</a>
+      <a class="pill" href="#phd">PhD Finder</a>
+      <a class="pill" href="#arbeit">Arbeit Sucher</a>
+      <a class="pill" href="#travel">Travel Deals</a>
+      <a class="pill" href="#mail">Apple Mail</a>
+      <a class="pill" href="#reminders">Reminders &amp; Scrappy</a>
+    </nav>
+
     <section class="kpis">
-      <div class="kpi glass"><div class="num">4</div><div class="lbl">SJ Train Deals (GOT)</div></div>
-      <div class="kpi glass"><div class="num">9</div><div class="lbl">Fly4Free Europe Deals</div></div>
-      <div class="kpi glass"><div class="num">2</div><div class="lbl">Flight RSS Alerts</div></div>
-      <div class="kpi glass"><div class="num">3</div><div class="lbl">PhD Calls Tracked</div></div>
-      <div class="kpi glass"><div class="num">3</div><div class="lbl">Unread Mail Items</div></div>
+      <div class="kpi glass"><div class="num">4</div><div class="lbl">SJ Train Deals</div></div>
+      <div class="kpi glass"><div class="num">11</div><div class="lbl">Fly4Free Deals</div></div>
+      <div class="kpi glass"><div class="num">3</div><div class="lbl">PhD Calls</div></div>
+      <div class="kpi glass"><div class="num">1</div><div class="lbl">Unread Mail (deep links)</div></div>
+      <div class="kpi glass"><div class="num">2</div><div class="lbl">Open Reminders</div></div>
+      <div class="kpi glass"><div class="num">345</div><div class="lbl">Scrappy Seen Cache</div></div>
     </section>
 
-    <main class="grid">
-      <section class="card glass">
-        <h2>SJ &amp; West Sweden Trip Tracker (Skyler) <span class="badge ok">4 cached</span></h2>
-        <table>
-          <thead><tr><th>Route</th><th>Date</th><th>Dep</th><th>SEK</th></tr></thead>
-          <tbody>
-            <tr><td>Göteborg Central → Trollhättan Central</td><td>2026-12-28</td><td>05:16</td><td>75</td></tr>
-            <tr><td>Göteborg Central → Skövde Central</td><td>2026-12-28</td><td>06:30</td><td>138</td></tr>
-            <tr><td>Göteborg Central → Örebro Central</td><td>2027-01-17</td><td>07:29</td><td>185</td></tr>
-            <tr><td>Göteborg Central → Västerås Central</td><td>2027-01-17</td><td>07:29</td><td>255</td></tr>
-          </tbody>
+    <section class="section glass" id="exec">
+      <div class="sec-head">
+        <h2>Executive Action Summary <span class="badge ok">localStorage persisted</span></h2>
+        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
+      </div>
+      <ul class="checklist" id="checklist"></ul>
+    </section>
+
+    <section class="section glass" id="phd">
+      <div class="sec-head">
+        <h2>PhD Finder <span class="badge">3 calls</span></h2>
+        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="phdSearch" placeholder="Search title, institution, country..." />
+        <select id="phdStatus"><option value="">All statuses</option><option value="Open">Open</option></select>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="phdTable">
+          <thead><tr><th>Position</th><th>Institution</th><th>Country</th><th>Eligibility</th><th id="phdSort">Deadline ↕</th><th>Status</th><th>Next Step</th><th>Link</th></tr></thead>
+          <tbody></tbody>
         </table>
-      </section>
+      </div>
+    </section>
 
-      <section class="card glass">
-        <h2>Flight Deal Tracker (Skyler) <span class="badge ok">2 cached</span></h2>
-        <ul class="clean">
-          <li><a href="https://www.fly4free.com/flight-deals/europe/flights-from-brussels-munich-to-cancun-e486/" target="_blank" rel="noopener">Flights from Brussels / Munich to Cancún — €486</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/ryanair-leaves-oslos-main-airport-and-returns-to-where-its-norway-story-began/" target="_blank" rel="noopener">Ryanair leaves Oslo's main airport and returns to its Norway base</a></li>
-        </ul>
-      </section>
+    <section class="section glass" id="arbeit">
+      <div class="sec-head">
+        <h2>Arbeit Sucher <span class="badge">1 leads</span></h2>
+        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
+      </div>
+      <div class="toolbar"><input type="search" id="arbeitSearch" placeholder="Search role, org, location..." /></div>
+      <div style="overflow-x:auto">
+        <table id="arbeitTable">
+          <thead><tr><th>Role</th><th>Organization</th><th>Location</th><th>Eligibility / Fit</th><th>Deadline</th><th>Status</th><th>Next Step</th><th>Link</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
 
-      <section class="card glass wide">
-        <h2>Fly4Free Europe Bargains (Skyler) <span class="badge ok">9 cached</span></h2>
-        <ul class="clean">
-          <li><a href="https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-athens-e62-2/" target="_blank" rel="noopener">4★ Hotel in Athens — €62</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-berlin-e54-3-2/" target="_blank" rel="noopener">4★ Hotel in Berlin — €54</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-lombok-e30/" target="_blank" rel="noopener">4★ Hotel in Lombok — €30</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-munich-e80/" target="_blank" rel="noopener">4★ Hotel in Munich — €80</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-ubud-bali-e30/" target="_blank" rel="noopener">4★ Hotel in Ubud, Bali — €30</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/5-star-movenpick-dubai/" target="_blank" rel="noopener">5★ Mövenpick Dubai</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/holiday-in-fuerteventura-from-katowice-e335/" target="_blank" rel="noopener">Holiday in Fuerteventura from Katowice — €335</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/holiday-in-gran-canaria-from-bucharest-e427/" target="_blank" rel="noopener">Holiday in Gran Canaria from Bucharest — €427</a></li>
-          <li><a href="https://www.fly4free.com/flight-deals/europe/holiday-in-marsa-alam-from-katowice/" target="_blank" rel="noopener">Holiday in Marsa Alam from Katowice</a></li>
-        </ul>
-      </section>
+    <section class="section glass" id="travel">
+      <div class="sec-head">
+        <h2>SJ &amp; Travel Deals <span class="badge ok">15 total</span></h2>
+        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
+      </div>
+      <div class="photo-grid" id="photoGrid"></div>
+      <div class="toolbar">
+        <input type="search" id="dealSearch" placeholder="Filter route or city..." />
+        <label style="font-size:13px;">Max Price (€): <strong id="priceVal">600</strong>
+          <input type="range" id="priceCap" min="0" max="600" value="600" step="10" />
+        </label>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="dealTable">
+          <thead><tr><th>Source</th><th>Route / Deal</th><th>Date</th><th>Price</th><th>Booking</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
 
-      <section class="card glass">
-        <h2>Mail Digest (launchd · 08:00) <span class="badge ok">3 unread</span></h2>
-        <ul class="clean">
-          <li><strong>[Uni-Göteborg]</strong> Orderbekräftelse — Lager 157 (07:58)</li>
-          <li><strong>[Uni-Göteborg]</strong> Dags att använda din rabattkod — Matsmart (07:50)</li>
-          <li><strong>[JAES Outlook]</strong> R&amp;D Graduate programme – Bioscience på AstraZeneca — Indeed (07:36)</li>
-        </ul>
-      </section>
+    <section class="section glass" id="mail">
+      <div class="sec-head">
+        <h2>Apple Mail Deep Links <span class="badge">1 unread</span></h2>
+        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="mailTable">
+          <thead><tr><th>Account</th><th>Summary</th><th>Sender</th><th>Date</th><th>Open</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
 
-      <section class="card glass">
-        <h2>Mini Me Inbox <span class="badge">2 open</span></h2>
-        <ul class="clean">
-          <li><strong>2026-12-16</strong> — Review Konstanz/Gothenburg semester dates</li>
-          <li><strong>2026-12-16</strong> — Test Skyler flight alerts</li>
-        </ul>
-      </section>
-
-      <section class="card glass wide">
-        <h2>PhD Finder Scout <span class="badge ok">3 ads + 5 feeds</span></h2>
-        <ul class="clean">
-          <li><a href="https://en.academicpositions.se/ad/eth-zurich/2026/doctoral-position-in-housing-urban-politics-and-public-policy/256304" target="_blank" rel="noopener">ETH Zurich — Doctoral position in housing, urban politics and public policy</a></li>
-          <li><a href="https://en.academicpositions.se/ad/european-university-institute-eui/2026/phds-in-economics-history-law-and-political-and-social-sciences-up-to-130-scholarships-available/253653" target="_blank" rel="noopener">EUI — PhDs in Economics, History, Law &amp; Political and Social Sciences (up to 130 scholarships)</a></li>
-          <li><a href="https://en.academicpositions.se/ad/university-of-antwerp/2026/doctoral-scholarship-holder-in-tax-law-corporate-law-and-human-rights-law-to-work-on-the-wide-ranging-subject-of-taxation-in-the-age-of-big-tech/256395" target="_blank" rel="noopener">University of Antwerp — Doctoral scholarship in tax, corporate &amp; human rights law</a></li>
-        </ul>
-      </section>
-
-      <section class="card glass">
-        <h2>Rainmaker &amp; Scrappy <span class="badge warn">Cached</span></h2>
-        <ul class="clean">
-          <li><strong>Rainmaker:</strong> See <code>rainmaker.log</code> (weekly Sun 09:00 digest reads cached alerts).</li>
-          <li><strong>Scrappy:</strong> <code>deals_seen.json</code> active (82 KB seen-list dedupe cache).</li>
-        </ul>
-      </section>
-
-      <section class="card glass">
-        <h2>Arbeit Sucher &amp; Edition Index <span class="badge">Archive</span></h2>
-        <ul class="clean">
-          <li><strong>Arbeit Sucher:</strong> Daily Job Scout runs at 09:15 (no standalone cache file yet).</li>
-          <li><a href="editions/2026-12-27.html">2026-12-27 — Initial Fleet Digest Edition</a></li>
-        </ul>
-      </section>
-    </main>
+    <section class="section glass" id="reminders">
+      <div class="sec-head">
+        <h2>Reminders &amp; Scrappy Deals <span class="badge">2 open · 345 cached</span></h2>
+        <div class="sec-nav"><a href="#index">↑ Index</a><a href="#top">↑ Top</a></div>
+      </div>
+      <div class="toolbar"><input type="search" id="remSearch" placeholder="Search reminders..." /></div>
+      <div style="overflow-x:auto">
+        <table id="remTable">
+          <thead><tr><th>List</th><th>Reminder / Task</th><th>Due</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
 
     <footer>
-      OpenBot Fleet Digest &middot; Liquid Glass Theme &middot; Generated 2026-12-27 &middot; Push pending GitHub auth
+      <a class="pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a>
+      <p style="margin-top:10px;">OpenBot Fleet Digest &middot; Edition 2026-12-27 &middot; No email sending configured</p>
     </footer>
   </div>
 
   <script>
-    (function () {
-      const btn = document.getElementById('themeToggle');
-      const root = document.documentElement;
-      const saved = localStorage.getItem('fleet-digest-theme');
-      if (saved === 'dark' || saved === 'light') {
-        root.setAttribute('data-theme', saved);
-        btn.textContent = saved === 'dark' ? 'Light mode' : 'Dark mode';
+    const DATA = {"deals": [{"source": "SJ", "route": "Göteborg Central → Trollhättan Central", "city": "Trollhättan", "date": "2026-12-28", "departure": "05:16", "price": 75, "currency": "SEK", "price_eur": 7, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Trollh%C3%A4ttan%20Central/2026-12-28", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Trollh%C3%A4ttan_canal_locks.jpg/640px-Trollh%C3%A4ttan_canal_locks.jpg"}, {"source": "SJ", "route": "Göteborg Central → Skövde Central", "city": "Skövde", "date": "2026-12-28", "departure": "06:30", "price": 138, "currency": "SEK", "price_eur": 12, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/Sk%C3%B6vde%20Central/2026-12-28", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Sk%C3%B6vde_kyrka.jpg/640px-Sk%C3%B6vde_kyrka.jpg"}, {"source": "SJ", "route": "Göteborg Central → Örebro Central", "city": "Örebro", "date": "2027-01-17", "departure": "07:29", "price": 185, "currency": "SEK", "price_eur": 16, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/%C3%96rebro%20Central/2027-01-17", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/%C3%96rebro_slott_2012.jpg/640px-%C3%96rebro_slott_2012.jpg"}, {"source": "SJ", "route": "Göteborg Central → Västerås Central", "city": "Västerås", "date": "2027-01-17", "departure": "07:29", "price": 255, "currency": "SEK", "price_eur": 22, "url": "https://www.sj.se/en/search-journey/choose-journey/G%C3%B6teborg%20Central/V%C3%A4ster%C3%A5s%20Central/2027-01-17", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/V%C3%A4ster%C3%A5s_domkyrka.jpg/640px-V%C3%A4ster%C3%A5s_domkyrka.jpg"}, {"source": "Europe", "route": "4 Star Hotel In Athens E62 2", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 62, "currency": "EUR", "price_eur": 62, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-athens-e62-2/", "photo": ""}, {"source": "Europe", "route": "4 Star Hotel In Berlin E54 3 2", "city": "Berlin", "date": "2026-12-27", "departure": "—", "price": 54, "currency": "EUR", "price_eur": 54, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-berlin-e54-3-2/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/640px-Brandenburger_Tor_abends.jpg"}, {"source": "Europe", "route": "4 Star Hotel In Lombok E30", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 30, "currency": "EUR", "price_eur": 30, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-lombok-e30/", "photo": ""}, {"source": "Europe", "route": "4 Star Hotel In Munich E80", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 80, "currency": "EUR", "price_eur": 80, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-munich-e80/", "photo": ""}, {"source": "Europe", "route": "4 Star Hotel In Ubud Bali E30", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 30, "currency": "EUR", "price_eur": 30, "url": "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-ubud-bali-e30/", "photo": ""}, {"source": "Europe", "route": "5 Star Movenpick Dubai", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/5-star-movenpick-dubai/", "photo": ""}, {"source": "Europe", "route": "Holiday In Fuerteventura From Katowice E335", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 335, "currency": "EUR", "price_eur": 335, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-fuerteventura-from-katowice-e335/", "photo": ""}, {"source": "Europe", "route": "Holiday In Gran Canaria From Bucharest E427", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 427, "currency": "EUR", "price_eur": 427, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-gran-canaria-from-bucharest-e427/", "photo": ""}, {"source": "Europe", "route": "Holiday In Marsa Alam From Katowice", "city": "Europe", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/holiday-in-marsa-alam-from-katowice/", "photo": ""}, {"source": "Flight", "route": "Flights From Brussels Munich To Cancun E486", "city": "Cancún", "date": "2026-12-27", "departure": "—", "price": 486, "currency": "EUR", "price_eur": 486, "url": "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-munich-to-cancun-e486/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Cancun_strand_luftbild.jpg/640px-Cancun_strand_luftbild.jpg"}, {"source": "Flight", "route": "Ryanair Leaves Oslos Main Airport And Returns To Where Its Norway Story Began", "city": "Flight", "date": "2026-12-27", "departure": "—", "price": 0, "currency": "EUR", "price_eur": 0, "url": "https://www.fly4free.com/flight-deals/europe/ryanair-leaves-oslos-main-airport-and-returns-to-where-its-norway-story-began/", "photo": ""}], "phd": [{"title": "Doctoral Position In Housing Urban Politics And Public Policy", "institution": "Eth Zurich", "country": "Switzerland", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/eth-zurich/2026/doctoral-position-in-housing-urban-politics-and-public-policy/256304"}, {"title": "Phds In Economics History Law And Political And Social Sciences Up To 130 Scholarships Available", "institution": "European University Institute Eui", "country": "Italy", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/european-university-institute-eui/2026/phds-in-economics-history-law-and-political-and-social-sciences-up-to-130-scholarships-available/253653"}, {"title": "Doctoral Scholarship Holder In Tax Law Corporate Law And Human Rights Law To Work On The Wide Ranging Subject Of Taxation In The Age Of Big Tech", "institution": "University Of Antwerp", "country": "Belgium", "eligibility": "Master's / Policy & Law", "deadline": "2027-01-31", "status": "Open", "next_step": "Review call & fit", "url": "https://en.academicpositions.se/ad/university-of-antwerp/2026/doctoral-scholarship-holder-in-tax-law-corporate-law-and-human-rights-law-to-work-on-the-wide-ranging-subject-of-taxation-in-the-age-of-big-tech/256395"}], "arbeit": [{"role": "R&D Graduate Programme – Bioscience", "org": "AstraZeneca (via Indeed Mail)", "location": "Gothenburg / Sweden", "fit": "Check eligibility", "deadline": "2027-02-15", "status": "New lead", "next_step": "Review email match", "url": "https://se.indeed.com/"}], "mail": [{"account": "Uni-Konstanz", "subject": "Make the most of Klarna Everywhere", "sender": "Klarna <noreply@hello.klarna.com>", "date": "Sunday, December 27, 2026 at 15:51:46", "message_id": "6F.53.28850.DF5213B6@i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost", "url": "message://%3C6F.53.28850.DF5213B6%40i-0780a6785c3b2dc35.mta3vrest.sd.prd.sparkpost%3E", "summary": "Make the most of Klarna Everywhere"}], "reminders": [{"list": "Mini Me Inbox", "title": "**2026-12-16** — Review Konstanz/Gothenburg semester dates", "due": "Open"}, {"list": "Mini Me Inbox", "title": "**2026-12-16** — Test Skyler flight alerts", "due": "Open"}], "checklist": [{"id": "mail", "label": "Triage 1 unread email(s) via message:// deep links"}, {"id": "rem", "label": "Check 2 open reminder / inbox item(s)"}, {"id": "phd", "label": "Review 3 PhD call(s) (ETH, EUI, Antwerp)"}, {"id": "jobs", "label": "Verify 1 Arbeit Sucher lead(s)"}, {"id": "travel", "label": "Compare 4 SJ & 11 Fly4Free deals under your price cap"}], "edition": "2026-12-27"};
+    const btn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('fleet-digest-theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      root.setAttribute('data-theme', savedTheme);
+      btn.textContent = savedTheme === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('fleet-digest-theme', next);
+      btn.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+    });
+
+    const daysLeft = (d) => {
+      const diff = Math.ceil((new Date(d) - new Date()) / 86400000);
+      return Number.isNaN(diff) ? d : `${d} (${diff}d left)`;
+    };
+
+    const ckKey = 'fleet-digest-checklist-' + DATA.edition;
+    const ckState = JSON.parse(localStorage.getItem(ckKey) || '{}');
+    const ckEl = document.getElementById('checklist');
+    DATA.checklist.forEach(item => {
+      const li = document.createElement('li');
+      const checked = ckState[item.id] ? 'checked' : '';
+      li.innerHTML = `<label><input type="checkbox" data-id="${item.id}" ${checked} /> <span>${item.label}</span></label>`;
+      ckEl.appendChild(li);
+    });
+    ckEl.addEventListener('change', (e) => {
+      if (e.target.dataset.id) {
+        ckState[e.target.dataset.id] = e.target.checked;
+        localStorage.setItem(ckKey, JSON.stringify(ckState));
       }
-      btn.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('fleet-digest-theme', next);
-        btn.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
-      });
-    })();
+    });
+
+    let phdAsc = true;
+    const renderPhd = () => {
+      const q = document.getElementById('phdSearch').value.toLowerCase();
+      const st = document.getElementById('phdStatus').value;
+      const rows = DATA.phd
+        .filter(r => (!st || r.status === st) && JSON.stringify(r).toLowerCase().includes(q))
+        .sort((a, b) => phdAsc ? a.deadline.localeCompare(b.deadline) : b.deadline.localeCompare(a.deadline));
+      document.querySelector('#phdTable tbody').innerHTML = rows.map(r => `
+        <tr><td>${r.title}</td><td>${r.institution}</td><td>${r.country}</td><td>${r.eligibility}</td>
+        <td>${daysLeft(r.deadline)}</td><td><span class="badge ok">${r.status}</span></td><td>${r.next_step}</td>
+        <td><a href="${r.url}" target="_blank" rel="noopener">Apply ↗</a></td></tr>`).join('');
+    };
+    document.getElementById('phdSearch').addEventListener('input', renderPhd);
+    document.getElementById('phdStatus').addEventListener('change', renderPhd);
+    document.getElementById('phdSort').addEventListener('click', () => { phdAsc = !phdAsc; renderPhd(); });
+    renderPhd();
+
+    const renderArbeit = () => {
+      const q = document.getElementById('arbeitSearch').value.toLowerCase();
+      const rows = DATA.arbeit.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+      document.querySelector('#arbeitTable tbody').innerHTML = rows.map(r => `
+        <tr><td>${r.role}</td><td>${r.org}</td><td>${r.location}</td><td>${r.fit}</td>
+        <td>${daysLeft(r.deadline)}</td><td><span class="badge">${r.status}</span></td><td>${r.next_step}</td>
+        <td><a href="${r.url}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join('');
+    };
+    document.getElementById('arbeitSearch').addEventListener('input', renderArbeit);
+    renderArbeit();
+
+    const seenPhotos = new Set();
+    const photoHtml = DATA.deals.filter(d => d.photo && !seenPhotos.has(d.city) && seenPhotos.add(d.city))
+      .map(d => `<div class="photo-card"><img src="${d.photo}" alt="${d.city}" loading="lazy" /><div class="cap">${d.city} · from €${d.price_eur || '—'}</div></div>`).join('');
+    document.getElementById('photoGrid').innerHTML = photoHtml;
+
+    const renderDeals = () => {
+      const q = document.getElementById('dealSearch').value.toLowerCase();
+      const cap = Number(document.getElementById('priceCap').value);
+      document.getElementById('priceVal').textContent = cap;
+      const rows = DATA.deals.filter(d => (d.price_eur <= cap) && JSON.stringify(d).toLowerCase().includes(q));
+      document.querySelector('#dealTable tbody').innerHTML = rows.map(d => `
+        <tr><td><span class="badge">${d.source}</span></td><td>${d.route}</td><td>${d.date}</td>
+        <td>${d.price ? `${d.price} ${d.currency} (~€${d.price_eur})` : 'See link'}</td>
+        <td><a href="${d.url}" target="_blank" rel="noopener">Book ↗</a></td></tr>`).join('');
+    };
+    document.getElementById('dealSearch').addEventListener('input', renderDeals);
+    document.getElementById('priceCap').addEventListener('input', renderDeals);
+    renderDeals();
+
+    document.querySelector('#mailTable tbody').innerHTML = DATA.mail.length
+      ? DATA.mail.map(m => `<tr><td>${m.account}</td><td>${m.summary}</td><td>${m.sender}</td><td>${m.date}</td>
+        <td>${m.url ? `<a href="${m.url}">Open in Mail</a>` : '—'}</td></tr>`).join('')
+      : '<tr><td colspan="5">No unread messages found.</td></tr>';
+
+    const renderRem = () => {
+      const q = document.getElementById('remSearch').value.toLowerCase();
+      const rows = DATA.reminders.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+      document.querySelector('#remTable tbody').innerHTML = rows.length
+        ? rows.map(r => `<tr><td><span class="badge">${r.list}</span></td><td>${r.title}</td><td>${r.due}</td></tr>`).join('')
+        : '<tr><td colspan="3">No open reminders.</td></tr>';
+    };
+    document.getElementById('remSearch').addEventListener('input', renderRem);
+    renderRem();
   </script>
 </body>
 </html>
