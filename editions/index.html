@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#0F172A" /><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='SF Pro Display,-apple-system,sans-serif' font-weight='800' fill='%2338BDF8'%3EF%3C/text%3E%3C/svg%3E" /><title>Fleet Digest Archive</title><style>
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#0F172A" /><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='SF Pro Display,-apple-system,sans-serif' font-weight='800' fill='%2338BDF8'%3ED%3C/text%3E%3C/svg%3E" /><title>The Daily Dispatch Archive</title><style>
   :root {
     --bg-base: #EAF0F8;
     --bg-mesh:
@@ -172,4 +172,33 @@
   .src-mydealz { background: rgba(2, 132, 199, 0.16); color: #0284C7; }
   .src-promo { background: rgba(22, 163, 74, 0.16); color: #16A34A; }
   footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
-</style><script>(function(){try{var t=localStorage.getItem('fleet-digest-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div class="container"><header class="glass-card masthead"><div class="brand"><small>OpenBot Fleet Digest</small><h1>Edition Archive</h1><p>3 saved snapshot(s)</p></div><div class="controls"><a class="nav-pill primary" href="../index.html">← Latest Edition</a><a class="nav-pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ Daily Bugle</a></div></header><section class="glass-card"><div class="item-row"><strong style="flex:1;">2026-12-29</strong><a class="nav-pill" href="2026-12-29.html">Open Edition →</a></div><div class="item-row"><strong style="flex:1;">2026-12-28</strong><a class="nav-pill" href="2026-12-28.html">Open Edition →</a></div><div class="item-row"><strong style="flex:1;">2026-12-27</strong><a class="nav-pill" href="2026-12-27.html">Open Edition →</a></div></section></div></body></html>
+  /* Twin-site polish: uniform Apple Liquid Glass cards and spacing */
+  ::selection { background: rgba(0, 113, 227, 0.22); }
+  .glass-card { transition: border-color .18s ease, transform .18s ease; }
+  .kpi-grid { grid-auto-rows: 1fr; }
+  .kpi { display: flex; flex-direction: column; justify-content: center; min-height: 104px; }
+  .section-divider { margin-top: 34px; }
+  .section-chip { font-size: 11.5px; padding: 7px 15px; }
+  .split-grid > .glass-card { height: 100%; display: flex; flex-direction: column; }
+  .photo-cards { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; align-items: stretch; }
+  .p-card { height: 216px; background: linear-gradient(135deg, #334155, #0f172a); }
+  .p-card .badge { max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; }
+  .p-scrim { width: 100%; min-height: 96px; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 15px; gap: 5px; }
+  .p-scrim .title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15.5px; letter-spacing: -0.01em; }
+  .p-scrim .meta { gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+  .p-scrim .meta .ts { color: rgba(226,232,240,0.82); opacity: .85; margin-left: 0; }
+  .price-pill { white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
+  .deal-thumb { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; }
+  .deal-thumb-fb { width: 54px; height: 54px; border-radius: 12px; }
+  #scTable td { vertical-align: middle; }
+  #scTable tbody tr:hover { background: rgba(148,163,184,0.08); }
+  .uni-logo { height: 24px; max-width: 78px; }
+  .footer-fine { max-width: 900px; margin: 0 auto; font-size: 12px; line-height: 1.65; color: var(--muted); text-align: center; }
+  .footer-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
+  @media (max-width: 680px) {
+    body { padding: 12px 12px 48px; }
+    .glass-card { padding: 16px; border-radius: 20px; }
+    .photo-cards { grid-template-columns: 1fr; }
+    .p-card { height: 200px; }
+  }
+</style><script>(function(){try{var t=localStorage.getItem('fleet-digest-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div class="container"><header class="glass-card masthead"><div class="brand"><small>The Daily Dispatch</small><h1>Edition Archive</h1><p>3 saved snapshot(s)</p></div><div class="controls"><a class="nav-pill primary" href="../index.html">← Latest Edition</a><a class="nav-pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ The Daily Bugle</a></div></header><section class="glass-card"><div class="item-row"><strong style="flex:1;">2026-12-29</strong><a class="nav-pill" href="2026-12-29.html">Open Edition →</a></div><div class="item-row"><strong style="flex:1;">2026-12-28</strong><a class="nav-pill" href="2026-12-28.html">Open Edition →</a></div><div class="item-row"><strong style="flex:1;">2026-12-27</strong><a class="nav-pill" href="2026-12-27.html">Open Edition →</a></div></section></div></body></html>
