@@ -2231,6 +2231,36 @@ button:active, .nav-pill:active, .ticker-ctl:active, .mkt-toggle:active { transf
 .masthead .controls .nav-pill, .masthead .controls .theme-toggle, .masthead .controls .reader-toggle { font-size: 12.5px; padding: 8px 14px; }
 .masthead .brand small { display: block; margin-bottom: 2px; }
 
+/* Motion system: tokens, compositor-only transitions, scroll-linked reveal (transform/opacity only) */
+:root {
+  --mo-micro: 160ms;
+  --mo-ui: 280ms;
+  --mo-spatial: 460ms;
+  --mo-curve: cubic-bezier(.22, 1, .36, 1);
+  --mo-spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.3%, 1.04, 1.05 27%, 1.034 30%, 1.02 39%, .996 45%, .999 56%, 1);
+}
+@keyframes moRise { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  .glass-card, .mini-card, .story-card, .deal-card, .m-card, .fx-card, .kpi {
+    animation: moRise var(--mo-spatial) var(--mo-curve) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+.mini-card::before, .story-card::before, .deal-card::before, .m-card::before, .fx-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .55), transparent 42%);
+  transition: opacity var(--mo-ui) var(--mo-curve);
+}
+.mini-card:hover::before, .story-card:hover::before, .deal-card:hover::before, .m-card:hover::before, .fx-card:hover::before { opacity: 1; }
+.mini-card > *, .story-card > *, .deal-card > *, .m-card > *, .fx-card > * { position: relative; }
+.nav-pill.primary, .mkt-toggle { transition: transform var(--mo-spatial) var(--mo-spring), box-shadow var(--mo-ui) ease; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-card, .mini-card, .story-card, .deal-card, .m-card, .fx-card, .kpi { animation: none !important; }
+  .mini-card::before, .story-card::before, .deal-card::before, .m-card::before, .fx-card::before { display: none; }
+  .nav-pill.primary, .mkt-toggle { transition: none !important; }
+}
+
 /* 3D iconography: glossy SVG icons with subtle motion */
 .i3d-wrap { display: inline-flex; align-items: center; justify-content: center; width: 1.22em; height: 1.22em; vertical-align: -0.2em; margin: 0 0.16em 0 0; flex: none; perspective: 80px; line-height: 1; }
 .i3d-icon { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: center; transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease; filter: drop-shadow(0 1.5px 1px rgba(2,6,23,.24)) drop-shadow(0 3px 4px rgba(24,35,74,.16)); }
@@ -2992,5 +3022,36 @@ button:active, .nav-pill:active, .ticker-ctl:active, .mkt-toggle:active { transf
   window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(equalize, 150); });
   window.addEventListener('load', equalize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalize);
+})();
+
+/* Pointer-reactive spotlight and magnetic primary buttons (rAF-throttled, reduced-motion aware) */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var CARD = '.mini-card,.story-card,.deal-card,.m-card,.fx-card';
+  var MAG = '.nav-pill.primary,.mkt-toggle';
+  var pending = null, last = null;
+  function flush() {
+    pending = null;
+    if (!last) return;
+    var el = last.el;
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (last.x - r.left) + 'px');
+    el.style.setProperty('--my', (last.y - r.top) + 'px');
+  }
+  document.addEventListener('pointermove', function (e) {
+    var card = e.target.closest && e.target.closest(CARD);
+    var mag = e.target.closest && e.target.closest(MAG);
+    if (card) { last = { el: card, x: e.clientX, y: e.clientY }; if (!pending) pending = requestAnimationFrame(flush); }
+    if (mag) {
+      var r = mag.getBoundingClientRect();
+      var dx = Math.max(-3, Math.min(3, (e.clientX - (r.left + r.width / 2)) / 12));
+      var dy = Math.max(-3, Math.min(3, (e.clientY - (r.top + r.height / 2)) / 12));
+      mag.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+    }
+  }, { passive: true });
+  document.addEventListener('pointerout', function (e) {
+    var mag = e.target.closest && e.target.closest(MAG);
+    if (mag && !mag.contains(e.relatedTarget)) mag.style.transform = '';
+  }, { passive: true });
 })();
 </script></body></html>
