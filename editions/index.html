@@ -45,11 +45,14 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  button, input, select, textarea { font: inherit; color: inherit; }
   body {
     margin: 0; padding: 22px 24px 72px;
     background-color: var(--bg-base); background-image: var(--bg-mesh);
     background-attachment: fixed; color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-sans);
     line-height: 1.5; -webkit-font-smoothing: antialiased;
   }
   a { color: var(--accent); text-decoration: none; }
