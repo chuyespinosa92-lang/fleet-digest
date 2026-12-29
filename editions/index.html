@@ -535,4 +535,204 @@ tr:hover .deal-thumb { transform: scale(1.12) rotate(-1deg); box-shadow: 0 8px 2
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .hero-media img, .p-media { animation: none !important; }
 }
+
+/* === Design inspiration layer: FeedSpring · Genie Studio · Superhuman === */
+@property --ring-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root {
+  --accent: #1438F5;
+  --accent-2: #6D5DF6;
+  --accent-soft: rgba(20, 56, 245, .12);
+  --electric: #0335FC;
+  --lavender: #E8E0FF;
+  --peach: #FFCFB4;
+  --mint: #A8ECC7;
+  --sky: #C9E5FF;
+  --ink: #070B1A;
+  --bg-base: #F7F6F2;
+  --bg-mesh:
+    radial-gradient(at 8% 2%, rgba(3, 53, 252, .18) 0px, transparent 40%),
+    radial-gradient(at 94% 4%, rgba(228, 204, 255, .58) 0px, transparent 42%),
+    radial-gradient(at 18% 46%, rgba(168, 236, 199, .36) 0px, transparent 44%),
+    radial-gradient(at 86% 54%, rgba(255, 207, 180, .46) 0px, transparent 44%),
+    radial-gradient(at 50% 96%, rgba(153, 207, 255, .48) 0px, transparent 52%);
+}
+:root[data-theme="dark"] {
+  --accent: #7FA0FF;
+  --accent-2: #B39CFF;
+  --accent-soft: rgba(127, 160, 255, .18);
+  --bg-base: #05070F;
+  --bg-mesh:
+    radial-gradient(at 8% 4%, rgba(3, 53, 252, .34) 0px, transparent 42%),
+    radial-gradient(at 92% 8%, rgba(168, 85, 247, .26) 0px, transparent 44%),
+    radial-gradient(at 20% 52%, rgba(16, 185, 129, .16) 0px, transparent 46%),
+    radial-gradient(at 82% 62%, rgba(255, 207, 180, .12) 0px, transparent 44%),
+    radial-gradient(at 50% 95%, rgba(99, 179, 255, .18) 0px, transparent 50%);
+}
+
+/* FeedSpring-style quiet geometric grid behind the ambient colour */
+.bg-aurora::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(20, 56, 245, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 56, 245, .055) 1px, transparent 1px),
+    radial-gradient(circle at 18% 22%, rgba(3, 53, 252, .12), transparent 28%),
+    radial-gradient(circle at 82% 28%, rgba(228, 204, 255, .20), transparent 30%);
+  background-size: 72px 72px, 72px 72px, 100% 100%, 100% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 92% 62% at 50% 12%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 92% 62% at 50% 12%, #000 20%, transparent 78%);
+}
+:root[data-theme="dark"] .bg-aurora::before {
+  background-image:
+    linear-gradient(rgba(160, 190, 255, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 190, 255, .06) 1px, transparent 1px);
+}
+
+/* Soft indigo multi-layer shadows like FeedSpring cards */
+.glass-card {
+  border-radius: 26px;
+  box-shadow:
+    0 30px 60px -30px rgba(38, 53, 114, .30),
+    0 8px 22px -10px rgba(38, 53, 114, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .94),
+    inset 0 -1px 0 rgba(255, 255, 255, .32);
+}
+:root[data-theme="dark"] .glass-card {
+  box-shadow:
+    0 30px 64px -24px rgba(0, 0, 0, .72),
+    0 8px 24px rgba(0, 0, 0, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 -1px 0 rgba(0, 0, 0, .38);
+}
+
+/* Superhuman-style oversized editorial masthead with animated ring edge */
+.hero-masthead {
+  min-height: 214px; padding: 32px 34px;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .76) 0%, rgba(255, 255, 255, .40) 55%, rgba(232, 224, 255, .50) 100%);
+}
+:root[data-theme="dark"] .hero-masthead {
+  background: linear-gradient(135deg, rgba(34, 41, 62, .82) 0%, rgba(15, 19, 31, .64) 58%, rgba(35, 31, 62, .72) 100%);
+}
+.hero-masthead::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; padding: 1.4px;
+  background: conic-gradient(from var(--ring-angle), rgba(255, 255, 255, .75), rgba(3, 53, 252, .70), rgba(228, 204, 255, .85), rgba(255, 207, 180, .75), rgba(168, 236, 199, .65), rgba(255, 255, 255, .75));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .80; pointer-events: none;
+  animation: dispatchRing 12s linear infinite;
+}
+@keyframes dispatchRing { to { --ring-angle: 360deg; } }
+.hero-masthead .brand h1 { font-size: clamp(32px, 4.2vw, 48px); letter-spacing: -0.042em; font-weight: 800; line-height: 1.02; }
+.hero-masthead .brand small { background: rgba(255, 255, 255, .56); color: var(--electric); border: 1px solid rgba(255, 255, 255, .85); padding: 5px 12px; backdrop-filter: blur(14px); }
+:root[data-theme="dark"] .hero-masthead .brand small { background: rgba(32, 38, 58, .62); color: #AFC4FF; border-color: rgba(255, 255, 255, .18); }
+.hero-masthead .hero-media { opacity: .70; }
+.hero-media::after {
+  background:
+    linear-gradient(102deg, rgba(247, 246, 242, .96) 0%, rgba(247, 246, 242, .76) 40%, rgba(247, 246, 242, .18) 80%),
+    radial-gradient(95% 135% at 100% 0%, rgba(var(--hero-rgb, 3, 53, 252), .42) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(228, 224, 255, .26), rgba(255, 207, 180, .18));
+}
+:root[data-theme="dark"] .hero-media::after {
+  background:
+    linear-gradient(102deg, rgba(5, 7, 15, .95) 0%, rgba(5, 7, 15, .68) 42%, rgba(5, 7, 15, .12) 84%),
+    radial-gradient(95% 135% at 100% 0%, rgba(var(--hero-rgb, 127, 160, 255), .40) 0%, transparent 62%);
+}
+
+/* FeedSpring / Superhuman CTA pill with nested arrow chip */
+.controls .nav-pill.primary, .footer-actions .nav-pill.primary {
+  padding: 6px 6px 6px 16px; border: 0;
+  background: linear-gradient(135deg, #0335FC 0%, #4A4CF0 52%, #6D5DF6 100%);
+  background-size: 170% 170%;
+  color: #fff;
+  box-shadow: 0 12px 26px -8px rgba(3, 53, 252, .55), inset 0 1px 0 rgba(255, 255, 255, .28);
+  animation: ctaGradient 6s ease-in-out infinite alternate;
+}
+.controls .nav-pill.primary::after, .footer-actions .nav-pill.primary::after {
+  content: "→"; display: grid; place-items: center; width: 24px; height: 24px; margin-left: 6px;
+  border-radius: 9px; background: rgba(255, 255, 255, .20); font-size: 13px; font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30);
+}
+@keyframes ctaGradient { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.theme-toggle, .controls .nav-pill:not(.primary) {
+  background: rgba(255, 255, 255, .74); border-color: rgba(255, 255, 255, .92);
+  box-shadow: 0 8px 22px -8px rgba(38, 53, 114, .22), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+:root[data-theme="dark"] .theme-toggle, :root[data-theme="dark"] .controls .nav-pill:not(.primary) {
+  background: rgba(28, 34, 52, .72); border-color: rgba(255, 255, 255, .18);
+}
+
+/* Ticker ribbon: FeedSpring marquee / Superhuman announcement strip */
+.news-ticker {
+  position: relative; overflow: hidden; margin: 0 0 18px; padding: 10px 0;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .82);
+  background: linear-gradient(90deg, rgba(232, 224, 255, .88) 0%, rgba(201, 229, 255, .72) 38%, rgba(255, 207, 180, .66) 72%, rgba(168, 236, 199, .62) 100%);
+  box-shadow: 0 14px 32px -18px rgba(38, 53, 114, .28), inset 0 1px 0 rgba(255, 255, 255, .86);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+:root[data-theme="dark"] .news-ticker {
+  background: linear-gradient(90deg, rgba(42, 37, 78, .82) 0%, rgba(20, 38, 72, .78) 42%, rgba(66, 42, 42, .72) 74%, rgba(22, 58, 50, .72) 100%);
+  border-color: rgba(255, 255, 255, .18);
+}
+.ticker-track { display: flex; width: max-content; animation: dispatchTicker 44s linear infinite; will-change: transform; }
+.ticker-group { display: inline-flex; align-items: center; gap: 24px; padding-right: 24px; }
+.ticker-item { font-size: 12px; font-weight: 800; letter-spacing: .015em; color: #11152B; white-space: nowrap; }
+:root[data-theme="dark"] .ticker-item { color: #EEF2FF; }
+.ticker-dot { font-size: 10px; color: var(--electric); opacity: .72; }
+.news-ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes dispatchTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Superhuman-style segmented controls (tabs + filter pills) */
+.travel-pills {
+  padding: 4px; gap: 3px; border-radius: 999px;
+  background: rgba(255, 255, 255, .52); border: 1px solid rgba(255, 255, 255, .78);
+  box-shadow: 0 8px 20px -12px rgba(38, 53, 114, .26), inset 0 1px 0 rgba(255, 255, 255, .86);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+:root[data-theme="dark"] .travel-pills { background: rgba(22, 27, 43, .62); border-color: rgba(255, 255, 255, .14); }
+.travel-pill { border-color: transparent; background: transparent; box-shadow: none; }
+.travel-pill:hover { background: rgba(255, 255, 255, .45); }
+:root[data-theme="dark"] .travel-pill:hover { background: rgba(255, 255, 255, .08); }
+.travel-pill.active {
+  background: linear-gradient(135deg, #0335FC, #6D5DF6); color: #fff;
+  box-shadow: 0 7px 18px -6px rgba(3, 53, 252, .48), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.tabs { display: inline-flex; padding: 4px; gap: 3px; border-radius: 999px; background: rgba(255, 255, 255, .52); border: 1px solid rgba(255, 255, 255, .78); }
+:root[data-theme="dark"] .tabs { background: rgba(22, 27, 43, .62); border-color: rgba(255, 255, 255, .14); }
+.tab-btn { border-color: transparent; border-radius: 999px; background: transparent; }
+.tab-btn.active { background: linear-gradient(135deg, #0335FC, #6D5DF6); color: #fff; box-shadow: 0 7px 18px -6px rgba(3, 53, 252, .42); }
+
+/* Section chips with Genie/FeedSpring tiny accent dot */
+.section-chip { position: relative; padding-left: 24px; background: rgba(255, 255, 255, .70); border-color: rgba(255, 255, 255, .90); box-shadow: 0 8px 20px -12px rgba(38, 53, 114, .28), inset 0 1px 0 rgba(255, 255, 255, .94); }
+:root[data-theme="dark"] .section-chip { background: rgba(26, 32, 50, .70); border-color: rgba(255, 255, 255, .16); }
+.section-chip::before { content: ""; position: absolute; left: 11px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: linear-gradient(135deg, #0335FC, #6D5DF6 55%, #FFCFB4); box-shadow: 0 0 0 3px rgba(3, 53, 252, .10); }
+
+/* FeedSpring-style cards: 24px white glass, pastel highlight, indigo shadow */
+.p-card, .grid-fill { border-radius: 24px; }
+.p-card { box-shadow: 0 22px 46px -22px rgba(38, 53, 114, .46), 0 6px 16px rgba(15, 23, 42, .12), inset 0 1px 0 rgba(255, 255, 255, .26); }
+.price-pill { background: linear-gradient(135deg, #0335FC, #6D5DF6); box-shadow: 0 6px 18px -4px rgba(3, 53, 252, .52); }
+.kpi { border-radius: 24px; }
+.kpi .num { font-size: 32px; letter-spacing: -0.035em; }
+.mail-row { border-radius: 20px; }
+.avatar { background: linear-gradient(135deg, #0335FC, #6D5DF6 60%, #FFCFB4); box-shadow: 0 6px 16px -6px rgba(3, 53, 252, .46); }
+
+/* Hero destination indicators (Genie/Superhuman interactive detail) */
+.hero-dots { position: absolute; right: 22px; bottom: 16px; z-index: 4; display: flex; gap: 6px; align-items: center; }
+.hero-dot { width: 8px; height: 8px; padding: 0; border: 1px solid rgba(7, 11, 26, .18); border-radius: 999px; background: rgba(7, 11, 26, .22); cursor: pointer; transition: width .3s ease, background .3s ease; }
+.hero-dot.active { width: 26px; background: linear-gradient(90deg, #0335FC, #6D5DF6); border-color: transparent; }
+:root[data-theme="dark"] .hero-dot { border-color: rgba(255, 255, 255, .30); background: rgba(255, 255, 255, .28); }
+.hero-dot.active { border-color: transparent; }
+@media (max-width: 760px) {
+  .hero-masthead { padding: 24px 20px; }
+  .hero-dots { right: 16px; bottom: 12px; }
+  .controls .nav-pill.primary { padding: 6px 6px 6px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-masthead::before, .news-ticker .ticker-track, .controls .nav-pill.primary, .footer-actions .nav-pill.primary { animation: none !important; }
+}
 </style><script>(function(){try{var t=localStorage.getItem('fleet-digest-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div class="bg-aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div><div class="container"><header class="glass-card masthead"><div class="brand"><small>The Daily Dispatch</small><h1>Edition Archive</h1><p>3 saved snapshot(s)</p></div><div class="controls"><a class="nav-pill primary" href="../index.html">← Latest Edition</a><a class="nav-pill" href="https://chuyespinosa92-lang.github.io/daily-bugle/" target="_blank" rel="noopener">⇄ The Daily Bugle</a></div></header><section class="glass-card"><div class="item-row"><strong style="flex:1;">2026-12-29</strong><a class="nav-pill" href="2026-12-29.html">Open Edition →</a></div><div class="item-row"><strong style="flex:1;">2026-12-28</strong><a class="nav-pill" href="2026-12-28.html">Open Edition →</a></div><div class="item-row"><strong style="flex:1;">2026-12-27</strong><a class="nav-pill" href="2026-12-27.html">Open Edition →</a></div></section></div></body></html>
