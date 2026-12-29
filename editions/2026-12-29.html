@@ -417,7 +417,12 @@
     };
 
     const renderArbeit = (list) => {
-      document.querySelector('#arbeitTable tbody').innerHTML = list.map(a => `<tr>
+      const tbody = document.querySelector('#arbeitTable tbody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No updates on this section from yesterday.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(a => `<tr>
         <td><input class="ios-check" type="checkbox" data-task-id="${a.id}" ${state[a.id]?'checked':''} /></td>
         <td>${a.role}</td><td>${a.org}</td><td>${a.location}</td>
         <td><span class="badge" style="color:${a.srcColor}">${a.source}</span></td>
@@ -427,7 +432,7 @@
     document.getElementById('tabRemote').onclick = (e) => { e.target.classList.add('active'); document.getElementById('tabLocal').classList.remove('active'); renderArbeit(D.arbeit_remote); };
     renderArbeit(D.arbeit_local);
 
-    const cardHtml = (arr) => arr.map(x => `<a class="p-card" data-provider="${x.provider}" data-mode="${x.mode || ''}" data-price-eur="${x.price_eur || 0}" href="${x.url}" target="_blank" rel="noopener">${x.photo ? `<img src="${x.photo}" alt="${x.route}" loading="lazy" />`:''}<span class="badge" style="position:absolute;top:10px;left:10px;background:rgba(15,23,42,0.78);color:#fff;backdrop-filter:blur(8px);">${x.provider}${x.badge ? ' · ' + x.badge : ''}</span><div class="p-scrim"><div class="title">${x.route}</div><div class="meta"><span>${x.date}</span><span class="price-pill">${x.price_label}</span></div></div></a>`).join('');
+    const cardHtml = (arr) => arr.length ? arr.map(x => `<a class="p-card" data-provider="${x.provider}" data-mode="${x.mode || ''}" data-price-eur="${x.price_eur || 0}" href="${x.url}" target="_blank" rel="noopener">${x.photo ? `<img src="${x.photo}" alt="${x.route}" loading="lazy" />`:''}<span class="badge" style="position:absolute;top:10px;left:10px;background:rgba(15,23,42,0.78);color:#fff;backdrop-filter:blur(8px);">${x.provider}${x.badge ? ' · ' + x.badge : ''}</span><div class="p-scrim"><div class="title">${x.route}</div><div class="meta"><span>${x.date}</span><span class="price-pill">${x.price_label}</span></div></div></a>`).join('') : '<div class="glass-card" style="grid-column:1/-1;padding:18px;text-align:center;color:var(--muted);">No updates on this section from yesterday.</div>';
     document.getElementById('sjCards').innerHTML = cardHtml(D.sj);
     document.getElementById('stayCards').innerHTML = cardHtml(D.stays);
     document.getElementById('flightCards').innerHTML = cardHtml(D.flights);
