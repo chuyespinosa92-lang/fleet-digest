@@ -2224,6 +2224,13 @@ button:active, .nav-pill:active, .ticker-ctl:active, .mkt-toggle:active { transf
   .glass-card:hover, .mini-card:hover, .story-card:hover, .deal-card:hover, .m-card:hover, .fx-card:hover, .kpi:hover { transform: none; }
 }
 
+/* Masthead and section titles share one scale; masthead is calmer */
+.masthead h1, h2 { font-size: clamp(28px, 3vw, 34px); }
+.masthead .brand p, .masthead .brand > p { font-size: 13px; margin-top: 4px; }
+.masthead .controls { gap: 6px; }
+.masthead .controls .nav-pill, .masthead .controls .theme-toggle, .masthead .controls .reader-toggle { font-size: 12.5px; padding: 8px 14px; }
+.masthead .brand small { display: block; margin-bottom: 2px; }
+
 /* 3D iconography: glossy SVG icons with subtle motion */
 .i3d-wrap { display: inline-flex; align-items: center; justify-content: center; width: 1.22em; height: 1.22em; vertical-align: -0.2em; margin: 0 0.16em 0 0; flex: none; perspective: 80px; line-height: 1; }
 .i3d-icon { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: center; transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease; filter: drop-shadow(0 1.5px 1px rgba(2,6,23,.24)) drop-shadow(0 3px 4px rgba(24,35,74,.16)); }
@@ -2958,5 +2965,32 @@ button:active, .nav-pill:active, .ticker-ctl:active, .mkt-toggle:active { transf
   }
 
   measureProgress();
+})();
+
+/* Equal card heights per row inside every section */
+(function () {
+  var SEL = '.mini-card,.story-card,.deal-card,.m-card,.fx-card,.stay-card,.flight-card,.job-card,.p-card,.kpi';
+  function equalize() {
+    var groups = new Map();
+    document.querySelectorAll(SEL).forEach(function (c) {
+      if (!c.offsetParent) return;
+      if (!groups.has(c.parentElement)) groups.set(c.parentElement, []);
+      groups.get(c.parentElement).push(c);
+    });
+    groups.forEach(function (kids) {
+      kids.forEach(function (k) { k.style.minHeight = ''; });
+      var rows = {};
+      kids.forEach(function (k) { var t = Math.round(k.offsetTop); (rows[t] = rows[t] || []).push(k); });
+      Object.keys(rows).forEach(function (t) {
+        var list = rows[t];
+        var max = Math.max.apply(null, list.map(function (k) { return k.offsetHeight; }));
+        list.forEach(function (k) { k.style.minHeight = max + 'px'; });
+      });
+    });
+  }
+  var timer;
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(equalize, 150); });
+  window.addEventListener('load', equalize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalize);
 })();
 </script></body></html>
