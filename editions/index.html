@@ -2261,6 +2261,35 @@ button:active, .nav-pill:active, .ticker-ctl:active, .mkt-toggle:active { transf
   .nav-pill.primary, .mkt-toggle { transition: none !important; }
 }
 
+/* Unified shape: one radius for mastheads, ribbon, cards and images; ribbon matches masthead */
+:root { --shape-r: 24px; --lq-glow-a: rgba(186, 206, 255, .55); --lq-glow-b: rgba(255, 196, 222, .45); --lq-glow-c: rgba(186, 240, 222, .40); }
+[data-theme="dark"] { --lq-glow-a: rgba(110, 130, 220, .40); --lq-glow-b: rgba(220, 130, 170, .30); --lq-glow-c: rgba(90, 190, 170, .26); }
+.masthead, .glass-card, .news-ticker, .mini-card, .story-card, .deal-card, .m-card, .fx-card, .kpi, .hero-slide, .stay-card, .flight-card, .job-card {
+  border-radius: var(--shape-r);
+}
+.news-ticker { width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; border-radius: var(--shape-r); }
+.mini-card, .story-card, .deal-card, .m-card, .fx-card, .kpi, .stay-card, .flight-card, .job-card { overflow: hidden; }
+.mini-card img, .story-card img, .deal-card img, .m-card img, .fx-card img, .stay-card img, .flight-card img, .job-card img, .card-banner, .hero-media {
+  border-radius: calc(var(--shape-r) - 6px) calc(var(--shape-r) - 6px) 0 0;
+}
+.glass-card:hover, .mini-card:hover, .story-card:hover, .deal-card:hover, .m-card:hover, .fx-card:hover, .kpi:hover, .stay-card:hover, .flight-card:hover, .job-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .6),
+    0 0 36px 4px var(--lq-glow-a),
+    0 0 64px 14px var(--lq-glow-b),
+    0 0 96px 26px var(--lq-glow-c),
+    0 22px 44px -26px rgba(90, 100, 170, .30);
+}
+[data-theme="dark"] .glass-card:hover, [data-theme="dark"] .mini-card:hover, [data-theme="dark"] .story-card:hover, [data-theme="dark"] .deal-card:hover, [data-theme="dark"] .m-card:hover, [data-theme="dark"] .fx-card:hover, [data-theme="dark"] .kpi:hover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 0 36px 4px var(--lq-glow-a), 0 0 64px 14px var(--lq-glow-b), 0 0 96px 26px var(--lq-glow-c);
+}
+.mini-card::before, .story-card::before, .deal-card::before, .m-card::before, .fx-card::before {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 214, 232, .42), rgba(190, 214, 255, .22) 40%, transparent 70%);
+}
+button:hover, .nav-pill:hover, .ticker-ctl:hover, .mkt-toggle:hover, .section-chip-btn:hover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .8), 0 0 24px 4px var(--lq-glow-a), 0 0 40px 10px var(--lq-glow-b);
+}
+
 /* 3D iconography: glossy SVG icons with subtle motion */
 .i3d-wrap { display: inline-flex; align-items: center; justify-content: center; width: 1.22em; height: 1.22em; vertical-align: -0.2em; margin: 0 0.16em 0 0; flex: none; perspective: 80px; line-height: 1; }
 .i3d-icon { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: center; transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease; filter: drop-shadow(0 1.5px 1px rgba(2,6,23,.24)) drop-shadow(0 3px 4px rgba(24,35,74,.16)); }
