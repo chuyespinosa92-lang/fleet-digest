@@ -2113,6 +2113,16 @@ body {
   .story-headline, .mini-card .story-headline, .story-card .story-headline { font-size: 17px !important; }
 }
 
+/* Complete-row weather cards: 7 days never leave a single orphan card */
+@media (max-width: 680px) {
+  .weather-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .weather-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .weather-grid > * { min-height: 0; }
+  .weather-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 /* 3D iconography: glossy SVG icons with subtle motion */
 .i3d-wrap { display: inline-flex; align-items: center; justify-content: center; width: 1.22em; height: 1.22em; vertical-align: -0.2em; margin: 0 0.16em 0 0; flex: none; perspective: 80px; line-height: 1; }
 .i3d-icon { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: center; transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease; filter: drop-shadow(0 1.5px 1px rgba(2,6,23,.24)) drop-shadow(0 3px 4px rgba(24,35,74,.16)); }
