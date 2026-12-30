@@ -1,7 +1,7 @@
 {
  "wiki:luxembourg": {
   "path": "",
-  "ts": 1798550004.411967
+  "ts": 1798620599.072235
  },
  "wiki:south east": {
   "path": "",
@@ -9,7 +9,7 @@
  },
  "wiki:south": {
   "path": "",
-  "ts": 1798550142.651529
+  "ts": 1798620595.618204
  },
  "wiki:malmö": {
   "path": "./assets/img/malmo.jpg",
@@ -17,10 +17,34 @@
  },
  "wiki:jamaica": {
   "path": "",
-  "ts": 1798550003.636313
+  "ts": 1798620598.322302
  },
  "wiki:venice": {
   "path": "./assets/img/venice.jpg",
   "ts": 1798547615.595841
+ },
+ "wiki:south korea": {
+  "path": "",
+  "ts": 1798620459.818857
+ },
+ "wiki:prague": {
+  "path": "./assets/img/prague.jpg",
+  "ts": 1798615948.916449
+ },
+ "wiki:new york": {
+  "path": "",
+  "ts": 1798620596.729977
+ },
+ "wiki:new": {
+  "path": "",
+  "ts": 1798620597.545778
+ },
+ "wiki:agadir": {
+  "path": "./assets/img/agadir.jpg",
+  "ts": 1798615954.230482
+ },
+ "wiki:kaunas": {
+  "path": "./assets/img/kaunas.jpg",
+  "ts": 1798615955.50837
  }
 }
