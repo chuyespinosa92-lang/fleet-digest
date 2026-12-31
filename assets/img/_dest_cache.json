@@ -1,7 +1,7 @@
 {
  "wiki:luxembourg": {
   "path": "",
-  "ts": 1798620599.072235
+  "ts": 1798706866.190634
  },
  "wiki:south east": {
   "path": "",
@@ -9,7 +9,7 @@
  },
  "wiki:south": {
   "path": "",
-  "ts": 1798620595.618204
+  "ts": 1798707003.844959
  },
  "wiki:malmö": {
   "path": "./assets/img/malmo.jpg",
@@ -25,7 +25,7 @@
  },
  "wiki:south korea": {
   "path": "",
-  "ts": 1798620459.818857
+  "ts": 1798706868.005592
  },
  "wiki:prague": {
   "path": "./assets/img/prague.jpg",
@@ -46,5 +46,37 @@
  "wiki:kaunas": {
   "path": "./assets/img/kaunas.jpg",
   "ts": 1798615955.50837
+ },
+ "wiki:poland": {
+  "path": "",
+  "ts": 1798706866.93794
+ },
+ "wiki:cape town": {
+  "path": "./assets/img/capetown.jpg",
+  "ts": 1798702211.561612
+ },
+ "wiki:dusseldorf": {
+  "path": "./assets/img/dusseldorf.jpg",
+  "ts": 1798702212.376072
+ },
+ "wiki:lisbon": {
+  "path": "./assets/img/lisbon.jpg",
+  "ts": 1798702351.427114
+ },
+ "wiki:taghazout": {
+  "path": "./assets/img/taghazout.jpg",
+  "ts": 1798702352.257725
+ },
+ "wiki:france": {
+  "path": "",
+  "ts": 1798707006.299399
+ },
+ "wiki:madrid": {
+  "path": "./assets/img/madrid.jpg",
+  "ts": 1798702353.900441
+ },
+ "wiki:zagreb": {
+  "path": "./assets/img/zagreb.jpg",
+  "ts": 1798702354.909046
  }
 }
