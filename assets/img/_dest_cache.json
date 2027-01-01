@@ -78,5 +78,41 @@
  "wiki:zagreb": {
   "path": "./assets/img/zagreb.jpg",
   "ts": 1798702354.909046
+ },
+ "wiki:frankfurt": {
+  "path": "./assets/img/frankfurt.jpg",
+  "ts": 1798832434.312277
+ },
+ "wiki:hong kong": {
+  "path": "",
+  "ts": 1798837948.041823
+ },
+ "wiki:hong": {
+  "path": "",
+  "ts": 1798837949.078032
+ },
+ "wiki:madeira": {
+  "path": "",
+  "ts": 1798837950.132255
+ },
+ "wiki:germany": {
+  "path": "",
+  "ts": 1798832438.680893
+ },
+ "wiki:hurghada": {
+  "path": "./assets/img/hurghada.jpg",
+  "ts": 1798832441.024009
+ },
+ "wiki:malaga": {
+  "path": "./assets/img/malaga.jpg",
+  "ts": 1798832442.523205
+ },
+ "wiki:baja california": {
+  "path": "",
+  "ts": 1798837945.222349
+ },
+ "wiki:baja": {
+  "path": "",
+  "ts": 1798837946.341357
  }
 }
